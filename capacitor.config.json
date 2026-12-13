@@ -1,0 +1,10 @@
+{
+  "appId": "com.chatted.mockapp",
+  "appName": "Chatted",
+  "webDir": "dist",
+  "server": {
+    "url": "https://chatted.ai.studio",
+    "cleartext": false,
+    "allowNavigation": ["chatted.ai.studio"]
+  }
+}
