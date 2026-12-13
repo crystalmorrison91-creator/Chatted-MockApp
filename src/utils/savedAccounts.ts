@@ -38,6 +38,23 @@ export function writeSavedAccounts(list: SavedAccountEntry[]): void {
   }
 }
 
+export function isSyntheticUsernameEmail(email?: string | null): boolean {
+  return Boolean(email && email.trim().toLowerCase().endsWith('@username.local'));
+}
+
+export function formatAccountContact(account?: {
+  email?: string | null;
+  username?: string | null;
+} | null): string {
+  if (!account) return '';
+  const uname = account.username?.trim();
+  const email = account.email?.trim() || '';
+  const hasRealEmail = Boolean(email && !isSyntheticUsernameEmail(email));
+  if (uname && hasRealEmail) return `@${uname} · ${email}`;
+  if (uname) return `@${uname}`;
+  return email;
+}
+
 export function upsertSavedAccount(
   user: AuthUser,
   rememberToken?: string
@@ -47,6 +64,8 @@ export function upsertSavedAccount(
   const nextEntry: SavedAccountEntry = {
     uid: user.uid,
     email: user.email,
+    username: user.username ?? prevEntry?.username,
+    authMethod: user.authMethod ?? prevEntry?.authMethod,
     displayName: user.displayName,
     photoUrl: user.photoUrl ?? prevEntry?.photoUrl,
     role: user.role,

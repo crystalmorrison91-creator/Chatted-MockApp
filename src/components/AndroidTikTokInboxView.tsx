@@ -651,7 +651,7 @@ export const AndroidTikTokInboxView: React.FC<AndroidTikTokInboxViewProps> = ({
                       : 'bg-[#f1f1f2] text-[#161823]'
                 }`}
               >
-                Unread {unreadThreadsCount || 25}
+                Unread {unreadThreadsCount}
               </button>
               <button
                 type="button"
@@ -742,6 +742,44 @@ export const AndroidTikTokInboxView: React.FC<AndroidTikTokInboxViewProps> = ({
                   </React.Fragment>
                 );
               })}
+
+              {filteredChats.length === 0 && (
+                <div className="py-12 px-5 text-center space-y-3">
+                  <p className="text-sm font-semibold text-neutral-700 dark:text-neutral-200">
+                    {chats.length === 0 ? 'No TikTok chats yet' : 'No TikTok messages match this filter.'}
+                  </p>
+                  <p className="text-xs text-[#8e8e93]">
+                    Customize your profile and start a new chat or launch Smart Creator.
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => (onOpenAccountProfile ? onOpenAccountProfile() : onChangeTab('profile'))}
+                      className="px-3.5 py-2 rounded-full border border-neutral-300 dark:border-neutral-700 text-xs font-semibold hover:opacity-85 cursor-pointer"
+                    >
+                      Edit Profile
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowNewChatModal(true)}
+                      className="px-4 py-2 rounded-full bg-[#fe2c55] text-white text-xs font-bold inline-flex items-center gap-1.5 hover:opacity-90 cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>New Chat</span>
+                    </button>
+                    {onOpenSmartCreator && (
+                      <button
+                        type="button"
+                        onClick={onOpenSmartCreator}
+                        className="px-3.5 py-2 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-xs font-bold inline-flex items-center gap-1 hover:opacity-90 cursor-pointer"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>Smart Creator</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </>

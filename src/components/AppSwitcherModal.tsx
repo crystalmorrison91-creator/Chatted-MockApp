@@ -3,6 +3,7 @@ import { AppType, AuthUser, NavButtonKey, NavButtonStyle } from '../types';
 import { X, Check, Smartphone, Maximize2, Minimize2, Coins, Shield, LogOut, User as UserIcon, Navigation, Sparkles, Layers, FileText, HelpCircle } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
 import { NavBarSelector } from './NavBarSelector';
+import { formatAccountContact } from '../utils/savedAccounts';
 
 interface AppSwitcherModalProps {
   currentApp: AppType;
@@ -722,7 +723,7 @@ export const AppSwitcherModal: React.FC<AppSwitcherModalProps> = ({
           {authUser && (
             <div className="mt-4 pt-3.5 border-t border-neutral-100 dark:border-neutral-800 space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-neutral-500 truncate">{authUser.email}</span>
+                <span className="text-neutral-500 truncate">{formatAccountContact(authUser)}</span>
                 <span className="font-bold text-amber-600 dark:text-amber-400">
                   {authUser.role === 'admin' ? 'Admin · ∞ Credits' : `${authUser.credits} Credits`}
                 </span>

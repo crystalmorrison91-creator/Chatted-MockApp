@@ -1313,16 +1313,42 @@ export const WhatsAppChatsView: React.FC<WhatsAppChatsViewProps> = ({
             ))}
 
             {filteredChats.length === 0 && (
-              <div className="py-12 px-4 text-center space-y-3">
-                <p className="text-sm text-neutral-400">No WhatsApp chats match your filter.</p>
-                <button
-                  type="button"
-                  onClick={() => setShowNewChatModal(true)}
-                  className="px-4 py-2 bg-[#25d366] hover:bg-[#128c7e] text-white text-xs font-bold rounded-full inline-flex items-center gap-1.5 transition"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>Start New Chat</span>
-                </button>
+              <div className="py-12 px-5 text-center space-y-3">
+                <p className="text-sm font-semibold text-neutral-700 dark:text-neutral-200">
+                  {chats.length === 0 ? 'No WhatsApp chats yet' : 'No WhatsApp chats match your filter.'}
+                </p>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                  Set up your profile first, then create a chat or run Smart Creator.
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  {onOpenProfile && (
+                    <button
+                      type="button"
+                      onClick={onOpenProfile}
+                      className="px-3.5 py-2 rounded-full border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800 cursor-pointer"
+                    >
+                      Edit Profile
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setShowNewChatModal(true)}
+                    className="px-4 py-2 bg-[#25d366] hover:bg-[#128c7e] text-white text-xs font-bold rounded-full inline-flex items-center gap-1.5 transition cursor-pointer"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>Start New Chat</span>
+                  </button>
+                  {onOpenSmartCreator && (
+                    <button
+                      type="button"
+                      onClick={onOpenSmartCreator}
+                      className="px-3.5 py-2 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-xs font-bold inline-flex items-center gap-1 hover:opacity-90 cursor-pointer"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Smart Creator</span>
+                    </button>
+                  )}
+                </div>
               </div>
             )}
           </div>

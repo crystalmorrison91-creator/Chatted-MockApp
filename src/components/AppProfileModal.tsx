@@ -41,6 +41,7 @@ import {
   DEFAULT_PROFILE_NAME,
   getRandomAvatarUrl
 } from '../utils/randomUsers';
+import { formatAccountContact } from '../utils/savedAccounts';
 
 interface AppProfileModalProps {
   authToken: string;
@@ -339,7 +340,7 @@ export const AppProfileModal: React.FC<AppProfileModalProps> = ({
                 My App Profile & Wallet
               </h3>
               <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                {user.email}
+                {formatAccountContact(user)}
               </p>
             </div>
           </div>

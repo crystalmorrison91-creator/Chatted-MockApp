@@ -205,6 +205,11 @@ export const TelegramChatsView: React.FC<TelegramChatsViewProps> = ({
     .sort((a, b) => Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned)));
 
   const userContacts = chats.filter((c) => c.avatarType === 'user');
+  const privateCount = chats.filter(
+    (c) => !c.isGroup && !c.isChannel && c.id !== 'archived' && c.id !== 'telegram'
+  ).length;
+  const groupsCount = chats.filter((c) => c.id === 'archived' || Boolean(c.isGroup)).length;
+  const channelsCount = chats.filter((c) => c.id === 'telegram' || Boolean(c.isChannel)).length;
 
   return (
     <div
@@ -1164,7 +1169,7 @@ export const TelegramChatsView: React.FC<TelegramChatsViewProps> = ({
                   isLiteMode ? 'bg-[#e5e5ea] text-[#8e8e93]' : 'bg-[#2c2c2e] text-[#8e8e93]'
                 }`}
               >
-                394
+                {privateCount}
               </span>
               {activeFilter === 'private' && (
                 <span className={`absolute bottom-0 inset-x-0 h-[2.5px] rounded-full ${isLiteMode ? 'bg-[#007aff]' : 'bg-[#2481cc]'}`} />
@@ -1186,7 +1191,7 @@ export const TelegramChatsView: React.FC<TelegramChatsViewProps> = ({
                   isLiteMode ? 'bg-[#e5e5ea] text-[#8e8e93]' : 'bg-[#2c2c2e] text-[#8e8e93]'
                 }`}
               >
-                13
+                {groupsCount}
               </span>
               {activeFilter === 'groups' && (
                 <span className={`absolute bottom-0 inset-x-0 h-[2.5px] rounded-full ${isLiteMode ? 'bg-[#007aff]' : 'bg-[#2481cc]'}`} />
@@ -1203,7 +1208,7 @@ export const TelegramChatsView: React.FC<TelegramChatsViewProps> = ({
               }`}
             >
               <span>Channels</span>
-              <span className={`${isLiteMode ? 'bg-[#007aff]' : 'bg-[#2481cc]'} text-white text-[11px] font-bold px-1.5 py-[1px] rounded-full`}>146</span>
+              <span className={`${isLiteMode ? 'bg-[#007aff]' : 'bg-[#2481cc]'} text-white text-[11px] font-bold px-1.5 py-[1px] rounded-full`}>{channelsCount}</span>
               {activeFilter === 'channels' && (
                 <span className={`absolute bottom-0 inset-x-0 h-[2.5px] rounded-full ${isLiteMode ? 'bg-[#007aff]' : 'bg-[#2481cc]'}`} />
               )}
@@ -1338,6 +1343,45 @@ export const TelegramChatsView: React.FC<TelegramChatsViewProps> = ({
 
           {/* 6. Chat List */}
           <div className={`flex-1 overflow-y-auto divide-y ${isLiteMode ? 'divide-[#e5e5ea] bg-white' : 'divide-[#1c1c1e]'}`}>
+            {filteredChats.length === 0 && (
+              <div className="px-6 py-12 text-center space-y-3">
+                <p className={`text-sm font-semibold ${isLiteMode ? 'text-neutral-800' : 'text-white'}`}>
+                  {chats.length === 0 ? 'No Telegram chats yet' : 'No Telegram chats match this filter.'}
+                </p>
+                <p className="text-xs text-[#8e8e93]">
+                  Customize your profile and start a new chat or launch Smart Creator.
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  {onOpenProfile && (
+                    <button
+                      type="button"
+                      onClick={onOpenProfile}
+                      className="px-3.5 py-2 rounded-full border border-[#8e8e93]/30 text-xs font-semibold hover:opacity-85 cursor-pointer"
+                    >
+                      Edit Profile
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setShowNewChatModal(true)}
+                    className="px-4 py-2 rounded-full bg-[#2481cc] text-white text-xs font-bold inline-flex items-center gap-1.5 hover:opacity-90 cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>New Chat</span>
+                  </button>
+                  {onOpenSmartCreator && (
+                    <button
+                      type="button"
+                      onClick={onOpenSmartCreator}
+                      className="px-3.5 py-2 rounded-full bg-neutral-800 text-white text-xs font-bold inline-flex items-center gap-1 hover:opacity-90 cursor-pointer"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Smart Creator</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
             {filteredChats.map((chat) => {
               const lastMsgObj = chat.messages[chat.messages.length - 1];
               const isLastFromMe = lastMsgObj?.sender === 'me';

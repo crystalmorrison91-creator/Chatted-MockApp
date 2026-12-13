@@ -23,6 +23,8 @@ interface StoredAppProfileOverride {
 interface StoredUser {
   uid: string;
   email: string;
+  username?: string;
+  authMethod?: 'email' | 'username' | 'google';
   displayName: string;
   photoUrl?: string;
   perAppProfiles?: Record<string, StoredAppProfileOverride>;
@@ -57,12 +59,18 @@ interface StoredCreditPackage {
 
 interface StoredSubscriptionFeatures {
   freeChat: boolean;
+  allMessagingApps: boolean;
+  smartConversationCreator: boolean;
   aiChatHistory: boolean;
   bulkScreenshots: boolean;
-  liveStreamHost: boolean;
+  mediaAndMessageEditing: boolean;
+  automatedReplies: boolean;
   groupDiscussions: boolean;
   voiceNotes: boolean;
+  liveStreamHost: boolean;
+  storiesAndTikTokProfile: boolean;
   customBranding: boolean;
+  navAndPwaControls: boolean;
 }
 
 interface StoredSettings {
@@ -105,9 +113,11 @@ interface StoredDepositRequest {
   methodId: string;
   methodName: string;
   packageId?: string;
+  paymentType?: 'coins' | 'subscription' | 'bundle';
   amountUsd: number;
   creditsRequested: number;
   includesPremium?: boolean;
+  subscriptionDurationDays?: number;
   referenceNote: string;
   status: 'pending' | 'approved' | 'rejected';
   createdAt: string;
@@ -303,15 +313,67 @@ function sanitizePerAppProfiles(
 const ADMIN_EMAIL = 'warav91money@gmail.com';
 const ADMIN_DEFAULT_SECRET = process.env.ADMIN_SEED_PASSWORD || ['Login', '@1$'].join('');
 
+const SUBSCRIPTION_FEATURE_KEYS: Array<keyof StoredSubscriptionFeatures> = [
+  'freeChat',
+  'allMessagingApps',
+  'smartConversationCreator',
+  'aiChatHistory',
+  'bulkScreenshots',
+  'mediaAndMessageEditing',
+  'automatedReplies',
+  'groupDiscussions',
+  'voiceNotes',
+  'liveStreamHost',
+  'storiesAndTikTokProfile',
+  'customBranding',
+  'navAndPwaControls'
+];
+
 const DEFAULT_SUBSCRIPTION_FEATURES: StoredSubscriptionFeatures = {
   freeChat: true,
+  allMessagingApps: true,
+  smartConversationCreator: true,
   aiChatHistory: true,
   bulkScreenshots: true,
-  liveStreamHost: true,
+  mediaAndMessageEditing: true,
+  automatedReplies: true,
   groupDiscussions: true,
   voiceNotes: true,
-  customBranding: true
+  liveStreamHost: true,
+  storiesAndTikTokProfile: true,
+  customBranding: true,
+  navAndPwaControls: true
 };
+
+const EMPTY_SUBSCRIPTION_FEATURES: StoredSubscriptionFeatures = {
+  freeChat: false,
+  allMessagingApps: false,
+  smartConversationCreator: false,
+  aiChatHistory: false,
+  bulkScreenshots: false,
+  mediaAndMessageEditing: false,
+  automatedReplies: false,
+  groupDiscussions: false,
+  voiceNotes: false,
+  liveStreamHost: false,
+  storiesAndTikTokProfile: false,
+  customBranding: false,
+  navAndPwaControls: false
+};
+
+function sanitizeSubscriptionFeatures(
+  raw: unknown,
+  fallback: StoredSubscriptionFeatures = DEFAULT_SUBSCRIPTION_FEATURES
+): StoredSubscriptionFeatures {
+  const input = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const out: StoredSubscriptionFeatures = { ...fallback };
+  for (const key of SUBSCRIPTION_FEATURE_KEYS) {
+    if (typeof input[key] === 'boolean') {
+      out[key] = input[key] as boolean;
+    }
+  }
+  return out;
+}
 
 const DEFAULT_SETTINGS: StoredSettings = {
   creditChatEnabled: true,
@@ -343,12 +405,18 @@ const DEFAULT_SETTINGS: StoredSettings = {
       paymentLink: '',
       features: {
         freeChat: false,
+        allMessagingApps: true,
+        smartConversationCreator: true,
         aiChatHistory: true,
         bulkScreenshots: false,
-        liveStreamHost: false,
+        mediaAndMessageEditing: true,
+        automatedReplies: true,
         groupDiscussions: true,
         voiceNotes: false,
-        customBranding: false
+        liveStreamHost: false,
+        storiesAndTikTokProfile: true,
+        customBranding: false,
+        navAndPwaControls: true
       }
     },
     {
@@ -361,12 +429,18 @@ const DEFAULT_SETTINGS: StoredSettings = {
       paymentLink: '',
       features: {
         freeChat: false,
+        allMessagingApps: true,
+        smartConversationCreator: true,
         aiChatHistory: true,
         bulkScreenshots: true,
-        liveStreamHost: true,
+        mediaAndMessageEditing: true,
+        automatedReplies: true,
         groupDiscussions: true,
         voiceNotes: true,
-        customBranding: false
+        liveStreamHost: true,
+        storiesAndTikTokProfile: true,
+        customBranding: true,
+        navAndPwaControls: true
       }
     },
     {
@@ -431,9 +505,18 @@ function normalizeUser(u: StoredUser): boolean {
 
 function sanitizeUser(u: StoredUser) {
   normalizeUser(u);
+  const inferredMethod: 'email' | 'username' | 'google' =
+    u.authMethod ||
+    (u.email.toLowerCase().endsWith('@username.local')
+      ? 'username'
+      : !(u.passwordHash && u.passwordSalt)
+        ? 'google'
+        : 'email');
   return {
     uid: u.uid,
     email: u.email,
+    username: u.username || undefined,
+    authMethod: inferredMethod,
     displayName: u.displayName,
     photoUrl: u.photoUrl,
     perAppProfiles: sanitizePerAppProfiles(u.perAppProfiles),
@@ -523,12 +606,25 @@ function hydrateParsedStore(parsed: DatabaseStore): DatabaseStore {
   parsed.settings = {
     ...DEFAULT_SETTINGS,
     ...(parsed.settings || {}),
-    subscriptionFeatures: {
-      ...DEFAULT_SUBSCRIPTION_FEATURES,
-      ...(parsed.settings?.subscriptionFeatures || {})
-    },
+    subscriptionFeatures: sanitizeSubscriptionFeatures(
+      parsed.settings?.subscriptionFeatures,
+      DEFAULT_SUBSCRIPTION_FEATURES
+    ),
     packages: Array.isArray(parsed.settings?.packages)
-      ? parsed.settings.packages
+      ? parsed.settings.packages.map((p: any) => {
+          const defaultPack = DEFAULT_SETTINGS.packages.find((dp) => dp.id === p.id);
+          const fallbackPackFeatures = defaultPack?.features
+            ? defaultPack.features
+            : p.includesPremium
+              ? { ...DEFAULT_SUBSCRIPTION_FEATURES }
+              : { ...DEFAULT_SUBSCRIPTION_FEATURES, freeChat: false };
+          return {
+            ...p,
+            features: p.features
+              ? sanitizeSubscriptionFeatures(p.features, fallbackPackFeatures)
+              : { ...fallbackPackFeatures }
+          };
+        })
       : DEFAULT_SETTINGS.packages
   };
   if (!Array.isArray(parsed.users)) parsed.users = [];
@@ -536,6 +632,16 @@ function hydrateParsedStore(parsed: DatabaseStore): DatabaseStore {
   if (!parsed.rememberTokens || typeof parsed.rememberTokens !== 'object') parsed.rememberTokens = {};
   if (!Array.isArray(parsed.depositMethods)) parsed.depositMethods = [];
   if (!Array.isArray(parsed.depositRequests)) parsed.depositRequests = [];
+  parsed.depositRequests = parsed.depositRequests.map((d) => ({
+    ...d,
+    paymentType:
+      d.paymentType ||
+      (d.includesPremium || d.packageId === 'vip-subscription'
+        ? d.creditsRequested > 0
+          ? 'bundle'
+          : 'subscription'
+        : 'coins')
+  }));
   if (!Array.isArray(parsed.chats)) parsed.chats = [];
   if (!parsed.workspaces || typeof parsed.workspaces !== 'object') parsed.workspaces = {};
   if (!parsed.liveStreams || typeof parsed.liveStreams !== 'object') parsed.liveStreams = {};
@@ -761,39 +867,73 @@ async function startServer() {
 
   // --- Auth Endpoints ---
   app.post('/api/auth/register', (req, res) => {
-    const email = String(req.body?.email || '').trim().toLowerCase();
+    const rawEmailInput = String(req.body?.email || '').trim().toLowerCase();
+    const rawUsernameInput = String(req.body?.username || '').trim().replace(/^@+/, '');
+    const normalizedUsername = rawUsernameInput.toLowerCase();
     const password = String(req.body?.password || '');
     const rawName = String(req.body?.displayName || '').trim();
-    const emailFallbackName =
-      email
-        .split('@')[0]
-        ?.replace(/[._\-0-9]+/g, ' ')
+    const requestedMethod = req.body?.authMethod === 'username' ? 'username' : 'email';
+
+    if (!rawEmailInput && !normalizedUsername) {
+      return res.status(400).json({ error: 'Please enter a username or a valid email address.' });
+    }
+    if (normalizedUsername && !/^[a-z0-9._-]{3,32}$/.test(normalizedUsername)) {
+      return res.status(400).json({
+        error: 'Username must be 3–32 characters using only letters, numbers, dots, underscores, or hyphens.'
+      });
+    }
+    if (rawEmailInput && (!rawEmailInput.includes('@') || rawEmailInput.endsWith('@username.local'))) {
+      return res.status(400).json({ error: 'Please enter a valid email address.' });
+    }
+    if (password.length < 6) {
+      return res.status(400).json({ error: 'Password must be at least 6 characters.' });
+    }
+    if (password.length > 128) {
+      return res.status(400).json({ error: 'Password cannot exceed 128 characters.' });
+    }
+
+    if (
+      normalizedUsername &&
+      store.users.some((u) => (u.username || '').trim().toLowerCase() === normalizedUsername)
+    ) {
+      return res.status(409).json({ error: 'This username is already taken. Please choose another or sign in.' });
+    }
+
+    const email = rawEmailInput || `${normalizedUsername}@username.local`;
+    if (store.users.some((u) => u.email.toLowerCase() === email)) {
+      return res.status(409).json({
+        error: rawEmailInput
+          ? 'An account with this email already exists. Please sign in.'
+          : 'This username is already registered. Please sign in.'
+      });
+    }
+
+    const fallbackSource = rawUsernameInput || email.split('@')[0] || '';
+    const fallbackName =
+      fallbackSource
+        .replace(/[._\-0-9]+/g, ' ')
         .trim()
         .split(/\s+/)
+        .filter(Boolean)
         .slice(0, 2)
         .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
         .join(' ') || 'Alex Arrow';
-    const displayName = (rawName || emailFallbackName).slice(0, 80);
+    const displayName = (rawName || fallbackName).slice(0, 80);
     const requestedPhotoUrl =
       typeof req.body?.photoUrl === 'string' && req.body.photoUrl.trim()
         ? req.body.photoUrl.trim().slice(0, 250000)
         : pickRandomServerAvatar();
     const saveAccount = req.body?.saveAccount !== false;
 
-    if (!email || !email.includes('@')) {
-      return res.status(400).json({ error: 'Please enter a valid email address.' });
-    }
-    if (password.length < 6) {
-      return res.status(400).json({ error: 'Password must be at least 6 characters.' });
-    }
-    if (store.users.some((u) => u.email.toLowerCase() === email)) {
-      return res.status(409).json({ error: 'An account with this email already exists. Please sign in.' });
-    }
-
     const { hash, salt } = hashPassword(password);
+    const resolvedAuthMethod: 'email' | 'username' =
+      !rawEmailInput || (normalizedUsername && requestedMethod === 'username') ? 'username' : 'email';
+
     const newUser: StoredUser = {
       uid: `usr_${crypto.randomBytes(8).toString('hex')}`,
       email,
+      ...(normalizedUsername ? { username: normalizedUsername } : {}),
+      authMethod: resolvedAuthMethod,
       displayName,
       photoUrl: requestedPhotoUrl,
       perAppProfiles: {},
@@ -823,21 +963,30 @@ async function startServer() {
   });
 
   app.post('/api/auth/login', (req, res) => {
-    const email = String(req.body?.email || '').trim().toLowerCase();
+    const rawIdentifier = String(
+      req.body?.identifier ?? req.body?.email ?? req.body?.username ?? ''
+    )
+      .trim()
+      .toLowerCase();
+    const normalizedHandle = rawIdentifier.replace(/^@+/, '');
     const password = String(req.body?.password || '');
     const saveAccount = req.body?.saveAccount !== false;
 
-    if (!email || !password) {
-      return res.status(400).json({ error: 'Email and password are required.' });
+    if (!rawIdentifier || !password) {
+      return res.status(400).json({ error: 'Email or username and password are required.' });
     }
 
-    const user = store.users.find((u) => u.email.toLowerCase() === email);
+    const user = store.users.find(
+      (u) =>
+        u.email.toLowerCase() === rawIdentifier ||
+        (Boolean(u.username) && u.username!.toLowerCase() === normalizedHandle)
+    );
     if (!user || !user.passwordHash || !user.passwordSalt) {
-      return res.status(401).json({ error: 'Invalid email or password.' });
+      return res.status(401).json({ error: 'Invalid username/email or password.' });
     }
 
     if (!verifyPassword(password, user.passwordHash, user.passwordSalt)) {
-      return res.status(401).json({ error: 'Invalid email or password.' });
+      return res.status(401).json({ error: 'Invalid username/email or password.' });
     }
 
     if (!checkUserStatus(user, res)) return;
@@ -883,6 +1032,7 @@ async function startServer() {
       user = {
         uid,
         email,
+        authMethod: 'google',
         displayName: displayName.slice(0, 80),
         photoUrl,
         perAppProfiles: cloudPerApp,
@@ -896,6 +1046,9 @@ async function startServer() {
       store.users.push(user);
     } else {
       if (!checkUserStatus(user, res)) return;
+      if (!user.authMethod) {
+        user.authMethod = 'google';
+      }
       if (photoUrl && !user.photoUrl) {
         user.photoUrl = photoUrl;
       }
@@ -1882,6 +2035,13 @@ async function startServer() {
       return res.status(400).json({ error: 'Please provide your payment reference or transaction ID.' });
     }
 
+    const roundedCredits = Math.max(0, Math.round(creditsRequested));
+    const isSubscriptionPurchase = Boolean(includesPremium || packageId === 'vip-subscription');
+    const paymentType: 'coins' | 'subscription' | 'bundle' = isSubscriptionPurchase
+      ? roundedCredits > 0
+        ? 'bundle'
+        : 'subscription'
+      : 'coins';
     const now = new Date().toISOString();
     const requestItem: StoredDepositRequest = {
       id: `dep_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`,
@@ -1891,9 +2051,13 @@ async function startServer() {
       methodId: method ? method.id : 'direct-payment-link',
       methodName: method ? method.name : 'Direct Plan Payment Link',
       packageId,
+      paymentType,
       amountUsd,
-      creditsRequested: Math.max(0, Math.round(creditsRequested)),
-      includesPremium,
+      creditsRequested: roundedCredits,
+      includesPremium: isSubscriptionPurchase,
+      subscriptionDurationDays: isSubscriptionPurchase
+        ? Math.max(1, store.settings.subscriptionDurationDays || 30)
+        : undefined,
       referenceNote: referenceNote.slice(0, 300),
       status: 'pending',
       createdAt: now,
@@ -1924,8 +2088,11 @@ async function startServer() {
 
   app.get('/api/admin/overview', (req, res) => {
     if (!requireAdmin(req, res)) return;
+    const sortedUsers = [...store.users]
+      .sort((a, b) => (Date.parse(b.createdAt || '0') || 0) - (Date.parse(a.createdAt || '0') || 0))
+      .map(sanitizeUser);
     return res.json({
-      users: store.users.map(sanitizeUser),
+      users: sortedUsers,
       settings: store.settings,
       depositMethods: store.depositMethods,
       depositRequests: store.depositRequests,
@@ -1989,17 +2156,8 @@ async function startServer() {
       store.settings.subscriptionPaymentLink = body.subscriptionPaymentLink.trim().slice(0, 500);
     }
     if (body.subscriptionFeatures && typeof body.subscriptionFeatures === 'object') {
-      const f = body.subscriptionFeatures;
       const cur = store.settings.subscriptionFeatures || { ...DEFAULT_SUBSCRIPTION_FEATURES };
-      store.settings.subscriptionFeatures = {
-        freeChat: typeof f.freeChat === 'boolean' ? f.freeChat : cur.freeChat,
-        aiChatHistory: typeof f.aiChatHistory === 'boolean' ? f.aiChatHistory : cur.aiChatHistory,
-        bulkScreenshots: typeof f.bulkScreenshots === 'boolean' ? f.bulkScreenshots : cur.bulkScreenshots,
-        liveStreamHost: typeof f.liveStreamHost === 'boolean' ? f.liveStreamHost : cur.liveStreamHost,
-        groupDiscussions: typeof f.groupDiscussions === 'boolean' ? f.groupDiscussions : cur.groupDiscussions,
-        voiceNotes: typeof f.voiceNotes === 'boolean' ? f.voiceNotes : cur.voiceNotes,
-        customBranding: typeof f.customBranding === 'boolean' ? f.customBranding : cur.customBranding
-      };
+      store.settings.subscriptionFeatures = sanitizeSubscriptionFeatures(body.subscriptionFeatures, cur);
       store.settings.freeChatForPremium = store.settings.subscriptionFeatures.freeChat;
     }
     if (Array.isArray(body.packages)) {
@@ -2014,15 +2172,10 @@ async function startServer() {
           isActive: p.isActive !== false,
           paymentLink: typeof p.paymentLink === 'string' ? p.paymentLink.trim().slice(0, 500) : '',
           features: pf
-            ? {
-                freeChat: Boolean(pf.freeChat),
-                aiChatHistory: Boolean(pf.aiChatHistory),
-                bulkScreenshots: Boolean(pf.bulkScreenshots),
-                liveStreamHost: Boolean(pf.liveStreamHost),
-                groupDiscussions: Boolean(pf.groupDiscussions),
-                voiceNotes: Boolean(pf.voiceNotes),
-                customBranding: Boolean(pf.customBranding)
-              }
+            ? sanitizeSubscriptionFeatures(
+                pf,
+                p.includesPremium ? DEFAULT_SUBSCRIPTION_FEATURES : EMPTY_SUBSCRIPTION_FEATURES
+              )
             : p.includesPremium
               ? { ...DEFAULT_SUBSCRIPTION_FEATURES }
               : undefined
@@ -2102,19 +2255,37 @@ async function startServer() {
 
   app.post('/api/admin/deposits/:id/decision', (req, res) => {
     if (!requireAdmin(req, res)) return;
-    const decision = req.body?.decision === 'approved' ? 'approved' : 'rejected';
+    const rawDecision = String(req.body?.decision || '').toLowerCase();
+    const decision: 'approved' | 'rejected' =
+      rawDecision === 'approved' ? 'approved' : 'rejected';
     const dep = store.depositRequests.find((d) => d.id === req.params.id);
     if (!dep) {
       return res.status(404).json({ error: 'Deposit request not found.' });
     }
+    if (dep.status !== 'pending') {
+      return res.status(409).json({
+        error: `This payment has already been ${dep.status === 'approved' ? 'approved' : 'declined'}.`
+      });
+    }
 
-    if (dep.status === 'pending' && decision === 'approved') {
+    if (decision === 'approved') {
       const targetUser = store.users.find((u) => u.uid === dep.userId);
       if (targetUser) {
         normalizeUser(targetUser);
-        targetUser.paidCredits = (targetUser.paidCredits || 0) + Math.max(0, dep.creditsRequested);
-        if (dep.includesPremium) {
-          const days = Math.max(1, store.settings.subscriptionDurationDays || 30);
+        if (dep.creditsRequested > 0) {
+          targetUser.paidCredits = (targetUser.paidCredits || 0) + Math.max(0, dep.creditsRequested);
+        }
+        const grantsSubscription = Boolean(
+          dep.includesPremium ||
+            dep.packageId === 'vip-subscription' ||
+            dep.paymentType === 'subscription' ||
+            dep.paymentType === 'bundle'
+        );
+        if (grantsSubscription) {
+          const days = Math.max(
+            1,
+            dep.subscriptionDurationDays || store.settings.subscriptionDurationDays || 30
+          );
           const currentExp = targetUser.subscriptionExpiresAt
             ? new Date(targetUser.subscriptionExpiresAt).getTime()
             : 0;
@@ -2123,28 +2294,29 @@ async function startServer() {
           targetUser.isOnTrial = false;
           targetUser.subscriptionExpiresAt = new Date(baseMs + days * 86400000).toISOString();
         }
+
         const matchedPack = dep.packageId
           ? store.settings.packages.find((p) => p.id === dep.packageId)
           : undefined;
-        if (matchedPack?.features) {
-          const prev = targetUser.planFeatures || {
-            freeChat: false,
-            aiChatHistory: false,
-            bulkScreenshots: false,
-            liveStreamHost: false,
-            groupDiscussions: false,
-            voiceNotes: false,
-            customBranding: false
-          };
-          targetUser.planFeatures = {
-            freeChat: prev.freeChat || Boolean(matchedPack.features.freeChat),
-            aiChatHistory: prev.aiChatHistory || Boolean(matchedPack.features.aiChatHistory),
-            bulkScreenshots: prev.bulkScreenshots || Boolean(matchedPack.features.bulkScreenshots),
-            liveStreamHost: prev.liveStreamHost || Boolean(matchedPack.features.liveStreamHost),
-            groupDiscussions: prev.groupDiscussions || Boolean(matchedPack.features.groupDiscussions),
-            voiceNotes: prev.voiceNotes || Boolean(matchedPack.features.voiceNotes),
-            customBranding: prev.customBranding || Boolean(matchedPack.features.customBranding)
-          };
+        const grantedFeatureMap = matchedPack?.features
+          ? sanitizeSubscriptionFeatures(matchedPack.features, EMPTY_SUBSCRIPTION_FEATURES)
+          : grantsSubscription
+            ? sanitizeSubscriptionFeatures(
+                store.settings.subscriptionFeatures,
+                DEFAULT_SUBSCRIPTION_FEATURES
+              )
+            : null;
+
+        if (grantedFeatureMap) {
+          const prev = sanitizeSubscriptionFeatures(
+            targetUser.planFeatures,
+            EMPTY_SUBSCRIPTION_FEATURES
+          );
+          const merged: StoredSubscriptionFeatures = { ...prev };
+          for (const key of SUBSCRIPTION_FEATURE_KEYS) {
+            merged[key] = Boolean(prev[key] || grantedFeatureMap[key]);
+          }
+          targetUser.planFeatures = merged;
         }
         normalizeUser(targetUser);
       }
@@ -2242,16 +2414,10 @@ async function startServer() {
       }
     }
     if (req.body?.planFeatures && typeof req.body.planFeatures === 'object') {
-      const pf = req.body.planFeatures;
-      targetUser.planFeatures = {
-        freeChat: Boolean(pf.freeChat),
-        aiChatHistory: Boolean(pf.aiChatHistory),
-        bulkScreenshots: Boolean(pf.bulkScreenshots),
-        liveStreamHost: Boolean(pf.liveStreamHost),
-        groupDiscussions: Boolean(pf.groupDiscussions),
-        voiceNotes: Boolean(pf.voiceNotes),
-        customBranding: Boolean(pf.customBranding)
-      };
+      targetUser.planFeatures = sanitizeSubscriptionFeatures(
+        req.body.planFeatures,
+        EMPTY_SUBSCRIPTION_FEATURES
+      );
     }
 
     normalizeUser(targetUser);

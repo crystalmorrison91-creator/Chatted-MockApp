@@ -5,6 +5,7 @@ import {
   Lock,
   Mail,
   User as UserIcon,
+  AtSign,
   Eye,
   EyeOff,
   ArrowRight,
@@ -21,6 +22,8 @@ import {
   getRandomAvatarUrl
 } from '../utils/randomUsers';
 import {
+  formatAccountContact,
+  isSyntheticUsernameEmail,
   readSavedAccounts,
   removeSavedAccount
 } from '../utils/savedAccounts';
@@ -38,6 +41,9 @@ interface AuthGateModalProps {
 
 export const AuthGateModal: React.FC<AuthGateModalProps> = ({ onAuthenticated }) => {
   const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [signupMethod, setSignupMethod] = useState<'username' | 'email'>('username');
+  const [identifier, setIdentifier] = useState('');
+  const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -95,9 +101,15 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ onAuthenticated })
 
   const handleSavedQuickSignIn = async (entry: SavedAccountEntry) => {
     setErrorMsg('');
+    const prefillId =
+      entry.username && isSyntheticUsernameEmail(entry.email)
+        ? entry.username
+        : !isSyntheticUsernameEmail(entry.email)
+          ? entry.email
+          : entry.username || entry.email;
     if (!entry.rememberToken) {
       setMode('login');
-      setEmail(entry.email);
+      setIdentifier(prefillId);
       showToast(`Enter password for ${entry.displayName} to resume`, '🔐');
       return;
     }
@@ -110,7 +122,7 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ onAuthenticated })
       });
       const data = await parseApiJson(resp);
       if (!resp.ok) {
-        setEmail(entry.email);
+        setIdentifier(prefillId);
         setErrorMsg(
           data.error || 'Saved quick sign-in expired. Enter your password to sign back in.'
         );
@@ -147,9 +159,11 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ onAuthenticated })
       const endpoint = mode === 'login' ? '/api/auth/login' : '/api/auth/register';
       const bodyPayload =
         mode === 'login'
-          ? { email, password, saveAccount: saveOnDevice }
+          ? { identifier, password, saveAccount: saveOnDevice }
           : {
-              email,
+              authMethod: signupMethod,
+              username: username.trim().replace(/^@+/, ''),
+              email: email.trim(),
               password,
               displayName,
               photoUrl: starterAvatar,
@@ -298,7 +312,9 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ onAuthenticated })
                             </span>
                           )}
                         </div>
-                        <div className="text-[10.5px] text-neutral-500 truncate">{acc.email}</div>
+                        <div className="text-[10.5px] text-neutral-500 truncate">
+                          {formatAccountContact(acc)}
+                        </div>
                       </div>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
@@ -429,26 +445,149 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ onAuthenticated })
                   />
                 </div>
               </div>
+
+              {/* Sign-Up Method Switcher: Username vs Email */}
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-neutral-700 dark:text-neutral-300">
+                    Sign Up With
+                  </span>
+                  <div className="grid grid-cols-2 gap-1 bg-neutral-100 dark:bg-neutral-800 p-0.5 rounded-lg">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSignupMethod('username');
+                        setErrorMsg('');
+                      }}
+                      className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer ${
+                        signupMethod === 'username'
+                          ? 'bg-white dark:bg-neutral-900 text-[#007aff] shadow-2xs'
+                          : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
+                      }`}
+                    >
+                      Username
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSignupMethod('email');
+                        setErrorMsg('');
+                      }}
+                      className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer ${
+                        signupMethod === 'email'
+                          ? 'bg-white dark:bg-neutral-900 text-[#007aff] shadow-2xs'
+                          : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
+                      }`}
+                    >
+                      Email
+                    </button>
+                  </div>
+                </div>
+
+                {signupMethod === 'username' ? (
+                  <>
+                    <div>
+                      <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
+                        Username
+                      </label>
+                      <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 focus-within:border-[#0084fe]">
+                        <AtSign className="w-4 h-4 text-neutral-400 shrink-0" />
+                        <input
+                          type="text"
+                          required
+                          value={username}
+                          onChange={(e) => setUsername(e.target.value.replace(/\s+/g, ''))}
+                          placeholder="e.g. alex_arrow"
+                          minLength={3}
+                          maxLength={32}
+                          autoComplete="username"
+                          className="w-full bg-transparent text-sm text-neutral-900 dark:text-white outline-none"
+                        />
+                      </div>
+                      <p className="text-[10.5px] text-neutral-400 mt-1">
+                        3–32 characters (letters, numbers, dots, underscores, or hyphens)
+                      </p>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
+                        Email Address <span className="text-neutral-400 font-normal">(Optional)</span>
+                      </label>
+                      <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 focus-within:border-[#0084fe]">
+                        <Mail className="w-4 h-4 text-neutral-400 shrink-0" />
+                        <input
+                          type="email"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder="you@example.com (optional)"
+                          autoComplete="email"
+                          className="w-full bg-transparent text-sm text-neutral-900 dark:text-white outline-none"
+                        />
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div>
+                      <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
+                        Email Address
+                      </label>
+                      <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 focus-within:border-[#0084fe]">
+                        <Mail className="w-4 h-4 text-neutral-400 shrink-0" />
+                        <input
+                          type="email"
+                          required
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder="you@example.com"
+                          autoComplete="email"
+                          className="w-full bg-transparent text-sm text-neutral-900 dark:text-white outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
+                        Username <span className="text-neutral-400 font-normal">(Optional)</span>
+                      </label>
+                      <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 focus-within:border-[#0084fe]">
+                        <AtSign className="w-4 h-4 text-neutral-400 shrink-0" />
+                        <input
+                          type="text"
+                          value={username}
+                          onChange={(e) => setUsername(e.target.value.replace(/\s+/g, ''))}
+                          placeholder="e.g. alex_arrow (optional)"
+                          maxLength={32}
+                          autoComplete="username"
+                          className="w-full bg-transparent text-sm text-neutral-900 dark:text-white outline-none"
+                        />
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
             </>
           )}
 
-          <div>
-            <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
-              Email Address
-            </label>
-            <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 focus-within:border-[#0084fe]">
-              <Mail className="w-4 h-4 text-neutral-400 shrink-0" />
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="w-full bg-transparent text-sm text-neutral-900 dark:text-white outline-none"
-                autoComplete="email"
-              />
+          {mode === 'login' && (
+            <div>
+              <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
+                Username or Email Address
+              </label>
+              <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 focus-within:border-[#0084fe]">
+                <UserIcon className="w-4 h-4 text-neutral-400 shrink-0" />
+                <input
+                  type="text"
+                  required
+                  value={identifier}
+                  onChange={(e) => setIdentifier(e.target.value)}
+                  placeholder="@username or you@example.com"
+                  className="w-full bg-transparent text-sm text-neutral-900 dark:text-white outline-none"
+                  autoComplete="username"
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           <div>
             <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">

@@ -39,6 +39,7 @@ import {
   DEFAULT_PROFILE_NAME,
   getRandomAvatarUrl
 } from '../utils/randomUsers';
+import { formatAccountContact } from '../utils/savedAccounts';
 
 interface WhatsAppSettingsTabProps {
   currentUser: User;
@@ -201,7 +202,7 @@ export const WhatsAppSettingsTab: React.FC<WhatsAppSettingsTabProps> = ({
                 {authUser?.isPremium && <Crown className="w-4 h-4 text-amber-500 shrink-0" />}
               </h2>
               <p className="text-xs text-neutral-500 dark:text-neutral-400 truncate">
-                {authUser?.email || 'Hey there! I am using WhatsApp.'}
+                {formatAccountContact(authUser) || 'Hey there! I am using WhatsApp.'}
               </p>
               {onOpenProfile && (
                 <p className="text-[11px] font-semibold text-[#25d366] mt-0.5">

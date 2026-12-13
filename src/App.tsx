@@ -328,7 +328,7 @@ function MainApp() {
 
   // Telegram screens: 'chats' | 'conversation'
   const [telegramScreen, setTelegramScreen] = useState<'chats' | 'conversation'>(
-    initialNavState.telegramScreen === 'chats' ? 'chats' : 'conversation'
+    initialNavState.telegramScreen === 'conversation' ? 'conversation' : 'chats'
   );
   const [selectedTelegramChatId, setSelectedTelegramChatId] = useState<string>(
     initialNavState.selectedTelegramChatId || 'zara'
@@ -949,304 +949,58 @@ function MainApp() {
   ]);
 
   const buildFreshUserStarterWorkspace = (user: AuthUser) => {
-    const starterContact = generateRandomUsers(1, [user.displayName], 'welcome')[0];
-    const usedStarterAvatars = [starterContact.avatar];
-    const groupMembers = generateRandomGroupMembers(
-      4,
-      [user.displayName, starterContact.name],
-      usedStarterAvatars
-    );
-    usedStarterAvatars.push(...groupMembers.map((m) => m.avatar));
-    const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    const firstTopic = SAMPLE_GROUP_TOPICS[0];
-
-    const starterConversations: Conversation[] = [
-      {
-        id: `conv-${starterContact.id}`,
-        participant: starterContact,
-        title: starterContact.name,
-        lastMessage: `Hey ${user.displayName.split(' ')[0]}! Tap to start chatting.`,
-        lastMessageTime: 'Just now',
-        unreadCount: 0,
-        messages: [
-          {
-            id: `msg-div-${Date.now()}`,
-            text: '',
-            dateDivider: 'TODAY',
-            sender: 'system',
-            time: ''
-          },
-          {
-            id: `welcome-${Date.now()}`,
-            text: `Hey ${user.displayName.split(' ')[0]}! Glad to connect here.`,
-            sender: starterContact.id,
-            time: nowTime
-          }
-        ]
-      },
-      {
-        id: `group-${user.uid.slice(0, 6)}`,
-        participant: {
-          id: `group-${user.uid.slice(0, 6)}`,
-          name: 'Weekend Hangout Group',
-          handle: '@weekend.hangout',
-          avatar: AVATARS.group,
-          isOnline: true,
-          lastSeen: `${groupMembers.length + 1} active members`
-        },
-        isGroup: true,
-        groupActive: false,
-        groupTopic: firstTopic,
-        voiceNotesEnabled: true,
-        groupMembers,
-        title: 'Weekend Hangout Group',
-        lastMessage: `Hey everyone! What are we thinking for ${firstTopic}?`,
-        lastMessageTime: 'Just now',
-        unreadCount: 0,
-        messages: [
-          {
-            id: `grp-div-${Date.now()}`,
-            text: '',
-            dateDivider: 'TODAY',
-            sender: 'system',
-            time: ''
-          },
-          {
-            id: `grp-msg-${Date.now()}`,
-            text: `Hey everyone! What are we thinking for ${firstTopic}?`,
-            sender: groupMembers[0].id,
-            senderName: groupMembers[0].name,
-            senderAvatar: groupMembers[0].avatar,
-            time: nowTime
-          }
-        ]
-      }
-    ];
-
-    const starterWhatsApp: WhatsAppChat[] = [
-      {
-        id: 'wa-business',
-        name: 'WhatsApp Business',
-        avatarType: 'whatsapp',
-        lastMessage: 'Start your own direct or group chats cleanly on your private account.',
-        date: 'Today',
-        messages: [
-          {
-            id: `wb-div-${Date.now()}`,
-            dateDivider: getStarterDateDivider('whatsapp', true),
-            sender: 'system',
-            text: '',
-            time: ''
-          },
-          {
-            id: `wb-${Date.now()}`,
-            text: `Welcome ${user.displayName}! Your chats here are private to your account.`,
-            sender: 'other',
-            time: nowTime
-          }
-        ]
-      },
-      {
-        id: `wa-grp-${user.uid.slice(0, 6)}`,
-        name: 'Active Lounge Group',
-        avatarType: 'user',
-        avatarUrl: AVATARS.group,
-        isGroup: true,
-        groupActive: false,
-        groupTopic: SAMPLE_GROUP_TOPICS[1],
-        voiceNotesEnabled: true,
-        groupMembers: generateRandomGroupMembers(4, [user.displayName]),
-        subtitle: '4 random members · paused',
-        lastMessage: 'Tap + to create more direct or active group chats',
-        date: 'Today',
-        messages: [
-          {
-            id: `wa-grp-div-${Date.now()}`,
-            dateDivider: 'TODAY',
-            sender: 'system',
-            text: '',
-            time: ''
-          }
-        ]
-      }
-    ];
-
-    const starterTelegram: TelegramChat[] = [
-      {
-        id: 'saved',
-        name: 'Saved Messages',
-        avatarType: 'saved',
-        avatarBg: '#2aabee',
-        lastMessage: 'Your private saved notes and media',
-        date: 'Today',
-        messages: [
-          {
-            id: `tg-saved-div-${Date.now()}`,
-            dateDivider: 'Today',
-            sender: 'system',
-            text: '',
-            time: ''
-          },
-          {
-            id: `saved-${Date.now()}`,
-            sender: 'me',
-            text: `Private workspace ready for ${user.displayName}`,
-            time: nowTime,
-            status: 'read'
-          }
-        ]
-      },
-      {
-        id: `tg-grp-${user.uid.slice(0, 6)}`,
-        name: 'Community Topic Chat',
-        avatarType: 'user',
-        avatarUrl: AVATARS.group,
-        avatarBg: '#2aabee',
-        isGroup: true,
-        groupActive: false,
-        groupTopic: SAMPLE_GROUP_TOPICS[2],
-        voiceNotesEnabled: true,
-          groupMembers: generateRandomGroupMembers(4, [user.displayName]),
-          subtitle: '4 members · paused group',
-          lastMessage: `Discussing ${SAMPLE_GROUP_TOPICS[2]}`,
-          date: 'Today',
-          messages: [
-            {
-              id: `tg-grp-div-${Date.now()}`,
-              dateDivider: 'Today',
-              sender: 'system',
-              text: '',
-              time: ''
-            }
-          ]
-        }
-      ];
-
-    const starterRecs = generateRandomUsers(
-      4,
-      [user.displayName, starterContact.name],
-      'rec',
-      usedStarterAvatars
-    );
-    usedStarterAvatars.push(...starterRecs.map((u) => u.avatar));
-    const starterMore = generateRandomUsers(
-      6,
-      [user.displayName, starterContact.name, ...starterRecs.map((u) => u.name)],
-      'more',
-      usedStarterAvatars
-    );
-
-    const starterIMessage: IMessageChat[] = [
-      {
-        id: `im-${user.uid.slice(0, 6)}`,
-        name: starterContact.name,
-        phoneOrHandle: starterContact.name,
-        isPinned: false,
-        isUnknownSender: true,
-        unreadCount: 0,
-        date: 'Today',
-        lastMessage: `Hey ${user.displayName.split(' ')[0]}!`,
-        defaultDeliveryStatus: 'delivered',
-        messages: [
-          {
-            id: `im-div-${Date.now()}`,
-            sender: 'system',
-            text: '',
-            dateDivider: 'Today',
-            time: ''
-          },
-          {
-            id: `im-msg-${Date.now()}`,
-            sender: 'other',
-            text: `Hey ${user.displayName.split(' ')[0]}!`,
-            time: nowTime
-          }
-        ]
-      }
-    ];
-
-    const starterTikTok: TikTokChat[] = [
-      {
-        id: `tt-${user.uid.slice(0, 6)}`,
-        name: starterContact.name,
-        handle: starterContact.handle,
-        avatarUrl: starterContact.avatar,
-        storyRing: 'teal',
-        isFollowed: false,
-        lastMessage: 'Welcome to TikTok DMs!',
-        date: 'Today',
-        unreadCount: 0,
-        defaultDeliveryStatus: 'seen',
-        messages: [
-          {
-            id: `tt-div-${Date.now()}`,
-            sender: 'system',
-            text: '',
-            dateDivider: `Today ${nowTime}`,
-            time: ''
-          },
-          {
-            id: `tt-msg-${Date.now()}`,
-            sender: 'other',
-            text: `Hey ${user.displayName.split(' ')[0]}! Welcome to TikTok DMs 👋`,
-            time: nowTime
-          }
-        ]
-      }
-    ];
-
     const starterProfileName =
       user.displayName?.trim() || generateDefaultStarterName(user.email) || DEFAULT_PROFILE_NAME;
     const starterProfileAvatar =
       user.photoUrl && user.photoUrl !== LEGACY_STATIC_AVATAR
         ? user.photoUrl
-        : getRandomAvatarUrl([starterContact.avatar]);
+        : getRandomAvatarUrl();
+
+    const starterHandle = `@${starterProfileName.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'alexarrow'}`;
 
     const starterTikTokProfile: TikTokProfileState = {
       ...INITIAL_TIKTOK_PROFILE,
       displayName: starterProfileName,
-      handle: `@${starterProfileName.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'alexarrow'}`,
-      avatarUrl: starterProfileAvatar
+      handle: starterHandle,
+      avatarUrl: starterProfileAvatar,
+      followingCount: '0',
+      followersCount: '0',
+      likesCount: '0',
+      bioLines: ['New profile — create a chat to start messaging'],
+      posts: []
     };
 
-    const starterWhatsAppAndroid: WhatsAppChat[] = starterWhatsApp.map((c, idx) => ({
-      ...c,
-      id: `wa-and-${user.uid.slice(0, 6)}-${idx}`
-    }));
-    const starterTikTokAndroid: TikTokChat[] = starterTikTok.map((c, idx) => ({
-      ...c,
-      id: `tt-and-${user.uid.slice(0, 6)}-${idx}`
-    }));
     const starterTikTokAndroidProfile: TikTokProfileState = {
       ...INITIAL_ANDROID_TIKTOK_PROFILE,
       displayName: starterProfileName,
-      handle: `@${starterProfileName.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'alexarrow'}`,
-      avatarUrl: starterProfileAvatar
+      handle: starterHandle,
+      avatarUrl: starterProfileAvatar,
+      followingCount: '0',
+      followersCount: '0',
+      likesCount: '0',
+      bioLines: ['New profile — create a chat to start messaging'],
+      posts: []
     };
-    const starterTelegramAndroid: TelegramChat[] = starterTelegram.map((c, idx) => ({
-      ...c,
-      id: `tg-and-${user.uid.slice(0, 6)}-${idx}`
-    }));
 
     return {
-      conversations: starterConversations,
-      whatsappChats: starterWhatsApp,
-      telegramChats: starterTelegram,
-      imessageChats: starterIMessage,
-      tiktokChats: starterTikTok,
+      conversations: [] as Conversation[],
+      whatsappChats: [] as WhatsAppChat[],
+      telegramChats: [] as TelegramChat[],
+      imessageChats: [] as IMessageChat[],
+      tiktokChats: [] as TikTokChat[],
       tiktokProfile: starterTikTokProfile,
-      whatsappAndroidChats: starterWhatsAppAndroid,
-      tiktokAndroidChats: starterTikTokAndroid,
+      whatsappAndroidChats: [] as WhatsAppChat[],
+      tiktokAndroidChats: [] as TikTokChat[],
       tiktokAndroidProfile: starterTikTokAndroidProfile,
-      telegramAndroidChats: starterTelegramAndroid,
+      telegramAndroidChats: [] as TelegramChat[],
       stories: [] as Story[],
       whatsappStories: [] as Story[],
       telegramStories: [] as Story[],
       whatsappAndroidStories: [] as Story[],
       telegramAndroidStories: [] as Story[],
       notifications: [] as NotificationItem[],
-      recommendedFriends: starterRecs,
-      moreUsers: starterMore
+      recommendedFriends: [] as User[],
+      moreUsers: [] as User[]
     };
   };
 
@@ -1519,32 +1273,44 @@ function MainApp() {
           );
         }
 
+        const isCrystalDemo = authUser.email.toLowerCase() === 'crystalmorrison91@gmail.com';
         if (ws && Array.isArray(ws.conversations)) {
           const nextConvs: Conversation[] = ws.conversations;
           const nextWa: WhatsAppChat[] = Array.isArray(ws.whatsappChats)
             ? ws.whatsappChats
-            : INITIAL_WHATSAPP_CHATS;
+            : isCrystalDemo
+              ? INITIAL_WHATSAPP_CHATS
+              : [];
           const nextTg: TelegramChat[] = Array.isArray(ws.telegramChats)
             ? ws.telegramChats
-            : INITIAL_TELEGRAM_CHATS;
+            : isCrystalDemo
+              ? INITIAL_TELEGRAM_CHATS
+              : [];
           const nextIm: IMessageChat[] = Array.isArray(ws.imessageChats)
             ? ws.imessageChats
-            : INITIAL_IMESSAGE_CHATS;
+            : isCrystalDemo
+              ? INITIAL_IMESSAGE_CHATS
+              : [];
           const nextTt: TikTokChat[] = Array.isArray(ws.tiktokChats)
             ? ws.tiktokChats
-            : INITIAL_TIKTOK_CHATS;
-          const nextWaAndroid: WhatsAppChat[] =
-            Array.isArray(ws.whatsappAndroidChats) && ws.whatsappAndroidChats.length > 0
-              ? ws.whatsappAndroidChats
-              : INITIAL_ANDROID_WHATSAPP_CHATS;
-          const nextTtAndroid: TikTokChat[] =
-            Array.isArray(ws.tiktokAndroidChats) && ws.tiktokAndroidChats.length > 0
-              ? ws.tiktokAndroidChats
-              : INITIAL_ANDROID_TIKTOK_CHATS;
-          const nextTgAndroid: TelegramChat[] =
-            Array.isArray(ws.telegramAndroidChats) && ws.telegramAndroidChats.length > 0
-              ? ws.telegramAndroidChats
-              : INITIAL_ANDROID_TELEGRAM_CHATS;
+            : isCrystalDemo
+              ? INITIAL_TIKTOK_CHATS
+              : [];
+          const nextWaAndroid: WhatsAppChat[] = Array.isArray(ws.whatsappAndroidChats)
+            ? ws.whatsappAndroidChats
+            : isCrystalDemo
+              ? INITIAL_ANDROID_WHATSAPP_CHATS
+              : [];
+          const nextTtAndroid: TikTokChat[] = Array.isArray(ws.tiktokAndroidChats)
+            ? ws.tiktokAndroidChats
+            : isCrystalDemo
+              ? INITIAL_ANDROID_TIKTOK_CHATS
+              : [];
+          const nextTgAndroid: TelegramChat[] = Array.isArray(ws.telegramAndroidChats)
+            ? ws.telegramAndroidChats
+            : isCrystalDemo
+              ? INITIAL_ANDROID_TELEGRAM_CHATS
+              : [];
 
           const loadedRawName =
             typeof ws.personalChatterName === 'string' ? ws.personalChatterName : '';
@@ -1642,14 +1408,18 @@ function MainApp() {
           );
           setNotifications(Array.isArray(ws.notifications) ? ws.notifications : []);
           setRecommendedFriends(
-            Array.isArray(ws.recommendedFriends) && ws.recommendedFriends.length > 0
+            Array.isArray(ws.recommendedFriends)
               ? ws.recommendedFriends
-              : generateRandomUsers(4, [resolvedFallbackName], 'rec')
+              : isCrystalDemo
+                ? generateRandomUsers(4, [resolvedFallbackName], 'rec')
+                : []
           );
           setMoreUsers(
-            Array.isArray(ws.moreUsers) && ws.moreUsers.length > 0
+            Array.isArray(ws.moreUsers)
               ? ws.moreUsers
-              : generateRandomUsers(6, [resolvedFallbackName], 'more')
+              : isCrystalDemo
+                ? generateRandomUsers(6, [resolvedFallbackName], 'more')
+                : []
           );
           setPersonalChatterAvatar(loadedRawAvatar);
           setPersonalChatterName(loadedRawName);
@@ -1707,9 +1477,7 @@ function MainApp() {
           setTelegramScreen(
             savedActive.telegramScreen === 'conversation' && Boolean(targetTgId)
               ? 'conversation'
-              : targetTgId && savedActive.telegramScreen !== 'chats'
-                ? 'conversation'
-                : 'chats'
+              : 'chats'
           );
 
           const targetImId =
@@ -1837,6 +1605,14 @@ function MainApp() {
           setSelectedWhatsAppAndroidChatId(starter.whatsappAndroidChats[0]?.id || '');
           setSelectedTikTokAndroidChatId(starter.tiktokAndroidChats[0]?.id || '');
           setSelectedTelegramAndroidChatId(starter.telegramAndroidChats[0]?.id || '');
+          setCurrentScreen('inbox');
+          setWhatsappScreen('chats');
+          setTelegramScreen('chats');
+          setImessageScreen('chats');
+          setTiktokScreen('inbox');
+          setWhatsappAndroidScreen('chats');
+          setTiktokAndroidScreen('inbox');
+          setTelegramAndroidScreen('chats');
         }
       } catch {
         // Keep current memory state cleanly if offline
@@ -2351,8 +2127,25 @@ function MainApp() {
     setShowWalletModal(false);
     setShowAdminModal(false);
     setShowAppProfileModal(false);
+    setSelectedChatId('');
+    setSelectedWhatsAppChatId('');
+    setSelectedTelegramChatId('');
+    setSelectedIMessageChatId('');
+    setSelectedTikTokChatId('');
+    setSelectedWhatsAppAndroidChatId('');
+    setSelectedTikTokAndroidChatId('');
+    setSelectedTelegramAndroidChatId('');
+    setCurrentScreen('inbox');
+    setWhatsappScreen('chats');
+    setTelegramScreen('chats');
+    setImessageScreen('chats');
+    setTiktokScreen('inbox');
+    setWhatsappAndroidScreen('chats');
+    setTiktokAndroidScreen('inbox');
+    setTelegramAndroidScreen('chats');
     try {
       localStorage.removeItem('applet_auth_token');
+      localStorage.removeItem('applet_active_state');
     } catch {}
     showToast('Signed out · Saved account kept on device', '👋');
   };
@@ -2431,6 +2224,7 @@ function MainApp() {
     }
     setCurrentScreen('inbox');
     setWhatsappScreen('chats');
+    setTelegramScreen('chats');
     setImessageScreen('chats');
     setTiktokScreen('inbox');
     setWhatsappAndroidScreen('chats');
@@ -10931,7 +10725,7 @@ function MainApp() {
 
               {/* Right Pane: Conversation */}
               <div className="flex-1 flex flex-col h-full bg-white dark:bg-neutral-900">
-                {activeConversation && (
+                {activeConversation ? (
                   <ConversationView
                     conversation={activeConversation}
                     currentUser={getPersonalUserForApp('messenger')}
@@ -10968,6 +10762,38 @@ function MainApp() {
                     isDarkMode={isDarkMode}
                     isTyping={isTyping}
                   />
+                ) : (
+                  <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
+                    <div className="max-w-sm space-y-3">
+                      <h3 className="text-base font-bold text-neutral-900 dark:text-white">No Messenger Chat Selected</h3>
+                      <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                        Customize your profile photo and name first, then create a new chat or launch Smart Chat Creator to start chatting.
+                      </p>
+                      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setShowAppProfileModal(true)}
+                          className="px-3.5 py-2 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-800 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-neutral-800 cursor-pointer"
+                        >
+                          Edit Profile
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setShowComposeModal(true)}
+                          className="px-3.5 py-2 rounded-lg bg-[#0084fe] text-white text-xs font-semibold hover:opacity-90 cursor-pointer"
+                        >
+                          New Chat
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openSmartCreator()}
+                          className="px-3.5 py-2 rounded-lg bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-xs font-semibold hover:opacity-90 cursor-pointer"
+                        >
+                          Smart Creator
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 )}
               </div>
             </>
@@ -11047,7 +10873,7 @@ function MainApp() {
 
               {/* Right Pane: WhatsApp Conversation ("Back Page") */}
               <div className="flex-1 flex flex-col h-full">
-                {activeWhatsAppChat && (
+                {activeWhatsAppChat ? (
                   <WhatsAppConversationView
                     chat={activeWhatsAppChat}
                     onOpenAppSwitcher={() => setShowAppSwitcherModal(true)}
@@ -11100,6 +10926,31 @@ function MainApp() {
                     showStatusBar={!isPhoneScreenFit}
                     isDarkMode={isDarkMode}
                   />
+                ) : (
+                  <div className={`flex-1 flex flex-col items-center justify-center p-8 text-center ${isDarkMode ? 'bg-[#0b141a] text-white' : 'bg-[#efeae2] text-neutral-900'}`}>
+                    <div className={`max-w-sm rounded-2xl border p-6 space-y-3 ${isDarkMode ? 'bg-[#111b21] border-white/10' : 'bg-white border-neutral-200'}`}>
+                      <h3 className="text-base font-bold">No WhatsApp Chat Selected</h3>
+                      <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                        Set up your profile and use the + button in the sidebar or Smart Creator to start a new chat.
+                      </p>
+                      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setShowAppProfileModal(true)}
+                          className="px-3.5 py-2 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs font-semibold hover:opacity-85 cursor-pointer"
+                        >
+                          Edit Profile
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openSmartCreator()}
+                          className="px-3.5 py-2 rounded-lg bg-[#25d366] text-white text-xs font-semibold hover:opacity-90 cursor-pointer"
+                        >
+                          Smart Creator
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 )}
               </div>
             </>
@@ -11182,7 +11033,7 @@ function MainApp() {
                   telegramLiteMode ? 'bg-white' : 'bg-[#0e0e12]'
                 }`}
               >
-                {activeTelegramChat && (
+                {activeTelegramChat ? (
                   <TelegramConversationView
                     chat={activeTelegramChat}
                     onBack={() => {}}
@@ -11222,6 +11073,31 @@ function MainApp() {
                     isLiteMode={telegramLiteMode}
                     onToggleLiteMode={toggleTelegramLiteMode}
                   />
+                ) : (
+                  <div className={`flex-1 flex flex-col items-center justify-center p-8 text-center ${telegramLiteMode ? 'text-neutral-900' : 'text-white'}`}>
+                    <div className={`max-w-sm rounded-2xl border p-6 space-y-3 ${telegramLiteMode ? 'bg-neutral-50 border-neutral-200' : 'bg-[#1c1c1e] border-white/10'}`}>
+                      <h3 className="text-base font-bold">No Telegram Chat Selected</h3>
+                      <p className="text-xs text-[#8e8e93]">
+                        Update your profile and create a new Telegram chat or use Smart Creator to begin.
+                      </p>
+                      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setShowAppProfileModal(true)}
+                          className="px-3.5 py-2 rounded-lg border border-neutral-500/30 text-xs font-semibold hover:opacity-85 cursor-pointer"
+                        >
+                          Edit Profile
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openSmartCreator()}
+                          className="px-3.5 py-2 rounded-lg bg-[#2aabee] text-white text-xs font-semibold hover:opacity-90 cursor-pointer"
+                        >
+                          Smart Creator
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 )}
               </div>
             </>
@@ -11276,10 +11152,10 @@ function MainApp() {
               </div>
 
               <div className="flex-1 flex flex-col h-full">
-                {activeIMessageChat && (
+                {activeIMessageChat ? (
                   <IMessageConversationView
                     chat={activeIMessageChat}
-                    totalUnreadCount={imessageChats.reduce((s, c) => s + (c.unreadCount || 0), 0) || 21}
+                    totalUnreadCount={imessageChats.reduce((s, c) => s + (c.unreadCount || 0), 0)}
                     usedAvatars={collectUsedAvatars()}
                     onBack={() => {}}
                     onSendMessage={handleSendIMessage}
@@ -11321,6 +11197,31 @@ function MainApp() {
                     showStatusBar={!isPhoneScreenFit}
                     watermarkText={chatWatermarkText}
                   />
+                ) : (
+                  <div className={`flex-1 flex flex-col items-center justify-center p-8 text-center ${isDarkMode ? 'bg-black text-white' : 'bg-white text-neutral-900'}`}>
+                    <div className={`max-w-sm rounded-2xl border p-6 space-y-3 ${isDarkMode ? 'bg-[#1c1c1e] border-white/10' : 'bg-neutral-50 border-neutral-200'}`}>
+                      <h3 className="text-base font-bold">No iMessage Chat Selected</h3>
+                      <p className="text-xs text-[#8e8e93]">
+                        Customize your profile and compose a new message or launch Smart Creator to start chatting.
+                      </p>
+                      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setShowAppProfileModal(true)}
+                          className="px-3.5 py-2 rounded-lg border border-neutral-500/30 text-xs font-semibold hover:opacity-85 cursor-pointer"
+                        >
+                          Edit Profile
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openSmartCreator()}
+                          className="px-3.5 py-2 rounded-lg bg-[#007aff] text-white text-xs font-semibold hover:opacity-90 cursor-pointer"
+                        >
+                          Smart Creator
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 )}
               </div>
             </>
@@ -11378,7 +11279,7 @@ function MainApp() {
               </div>
 
               <div className="flex-1 flex flex-col h-full">
-                {activeTikTokChat && (
+                {activeTikTokChat ? (
                   <TikTokConversationView
                     chat={activeTikTokChat}
                     onOpenAppSwitcher={() => setShowAppSwitcherModal(true)}
@@ -11412,6 +11313,31 @@ function MainApp() {
                     showStatusBar={!isPhoneScreenFit}
                     watermarkText={chatWatermarkText}
                   />
+                ) : (
+                  <div className={`flex-1 flex flex-col items-center justify-center p-8 text-center ${isDarkMode ? 'bg-black text-white' : 'bg-white text-neutral-900'}`}>
+                    <div className={`max-w-sm rounded-2xl border p-6 space-y-3 ${isDarkMode ? 'bg-[#1c1c1e] border-white/10' : 'bg-neutral-50 border-neutral-200'}`}>
+                      <h3 className="text-base font-bold">No TikTok Chat Selected</h3>
+                      <p className="text-xs text-[#8e8e93]">
+                        Set up your profile and create a new TikTok DM or launch Smart Creator to start chatting.
+                      </p>
+                      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setShowAppProfileModal(true)}
+                          className="px-3.5 py-2 rounded-lg border border-neutral-500/30 text-xs font-semibold hover:opacity-85 cursor-pointer"
+                        >
+                          Edit Profile
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openSmartCreator()}
+                          className="px-3.5 py-2 rounded-lg bg-[#fe2c55] text-white text-xs font-semibold hover:opacity-90 cursor-pointer"
+                        >
+                          Smart Creator
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 )}
               </div>
             </>
@@ -11493,7 +11419,7 @@ function MainApp() {
               </div>
 
               <div className="flex-1 flex flex-col h-full">
-                {activeWhatsAppAndroidChat && (
+                {activeWhatsAppAndroidChat ? (
                   <WhatsAppConversationView
                     chat={activeWhatsAppAndroidChat}
                     isAndroid
@@ -11545,6 +11471,31 @@ function MainApp() {
                     showStatusBar={!isPhoneScreenFit}
                     isDarkMode={isDarkMode}
                   />
+                ) : (
+                  <div className={`flex-1 flex flex-col items-center justify-center p-8 text-center ${isDarkMode ? 'bg-[#0b141a] text-white' : 'bg-[#efeae2] text-neutral-900'}`}>
+                    <div className={`max-w-sm rounded-2xl border p-6 space-y-3 ${isDarkMode ? 'bg-[#111b21] border-white/10' : 'bg-white border-neutral-200'}`}>
+                      <h3 className="text-base font-bold">No WhatsApp Chat Selected</h3>
+                      <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                        Customize your profile and start a new Android WhatsApp chat or open Smart Creator.
+                      </p>
+                      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setShowAppProfileModal(true)}
+                          className="px-3.5 py-2 rounded-lg border border-neutral-500/30 text-xs font-semibold hover:opacity-85 cursor-pointer"
+                        >
+                          Edit Profile
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openSmartCreator()}
+                          className="px-3.5 py-2 rounded-lg bg-[#1dab61] text-white text-xs font-semibold hover:opacity-90 cursor-pointer"
+                        >
+                          Smart Creator
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 )}
               </div>
             </>
@@ -11602,7 +11553,7 @@ function MainApp() {
               </div>
 
               <div className="flex-1 flex flex-col h-full">
-                {activeTikTokAndroidChat && (
+                {activeTikTokAndroidChat ? (
                   <TikTokConversationView
                     chat={activeTikTokAndroidChat}
                     isAndroid
@@ -11637,6 +11588,31 @@ function MainApp() {
                     showStatusBar={!isPhoneScreenFit}
                     watermarkText={chatWatermarkText}
                   />
+                ) : (
+                  <div className={`flex-1 flex flex-col items-center justify-center p-8 text-center ${isDarkMode ? 'bg-black text-white' : 'bg-white text-neutral-900'}`}>
+                    <div className={`max-w-sm rounded-2xl border p-6 space-y-3 ${isDarkMode ? 'bg-[#1c1c1e] border-white/10' : 'bg-neutral-50 border-neutral-200'}`}>
+                      <h3 className="text-base font-bold">No TikTok Chat Selected</h3>
+                      <p className="text-xs text-[#8e8e93]">
+                        Set up your profile and create a new TikTok DM or launch Smart Creator to start chatting.
+                      </p>
+                      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setShowAppProfileModal(true)}
+                          className="px-3.5 py-2 rounded-lg border border-neutral-500/30 text-xs font-semibold hover:opacity-85 cursor-pointer"
+                        >
+                          Edit Profile
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openSmartCreator()}
+                          className="px-3.5 py-2 rounded-lg bg-[#fe2c55] text-white text-xs font-semibold hover:opacity-90 cursor-pointer"
+                        >
+                          Smart Creator
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 )}
               </div>
             </>
@@ -11718,7 +11694,7 @@ function MainApp() {
                   telegramLiteMode ? 'bg-white' : 'bg-[#0e1621]'
                 }`}
               >
-                {activeTelegramAndroidChat && (
+                {activeTelegramAndroidChat ? (
                   <TelegramConversationView
                     isAndroid
                     chat={activeTelegramAndroidChat}
@@ -11759,6 +11735,31 @@ function MainApp() {
                     isLiteMode={telegramLiteMode}
                     onToggleLiteMode={toggleTelegramLiteMode}
                   />
+                ) : (
+                  <div className={`flex-1 flex flex-col items-center justify-center p-8 text-center ${telegramLiteMode ? 'text-neutral-900' : 'text-white'}`}>
+                    <div className={`max-w-sm rounded-2xl border p-6 space-y-3 ${telegramLiteMode ? 'bg-neutral-50 border-neutral-200' : 'bg-[#17212b] border-white/10'}`}>
+                      <h3 className="text-base font-bold">No Telegram Chat Selected</h3>
+                      <p className="text-xs text-[#8e8e93]">
+                        Update your profile and create a new Telegram chat or launch Smart Creator to get started.
+                      </p>
+                      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setShowAppProfileModal(true)}
+                          className="px-3.5 py-2 rounded-lg border border-neutral-500/30 text-xs font-semibold hover:opacity-85 cursor-pointer"
+                        >
+                          Edit Profile
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openSmartCreator()}
+                          className="px-3.5 py-2 rounded-lg bg-[#2aabee] text-white text-xs font-semibold hover:opacity-90 cursor-pointer"
+                        >
+                          Smart Creator
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 )}
               </div>
             </>
@@ -11789,7 +11790,7 @@ function MainApp() {
           <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
             {currentApp === 'messenger' ? (
               /* MESSENGER PHONE VIEW */
-              currentScreen === 'inbox' ? (
+              currentScreen === 'inbox' || !activeConversation ? (
                 <>
                   {activeTab === 'chats' && (
                     <InboxView
@@ -11964,7 +11965,7 @@ function MainApp() {
               )
             ) : currentApp === 'whatsapp' ? (
               /* WHATSAPP BUSINESS PHONE VIEW */
-              whatsappScreen === 'chats' ? (
+              whatsappScreen === 'chats' || !activeWhatsAppChat ? (
                 /* FRONT PAGE: WhatsApp Chats List matching image_08e26a6b.png */
                 <WhatsAppChatsView
                   chats={whatsappChats}
@@ -12093,7 +12094,7 @@ function MainApp() {
               )
             ) : currentApp === 'telegram' ? (
               /* TELEGRAM PHONE VIEW matching image_f6aca134.png and image_22e6aad5.png */
-              telegramScreen === 'chats' ? (
+              telegramScreen === 'chats' || !activeTelegramChat ? (
                 /* FRONT PAGE: Telegram Chats screen */
                 <TelegramChatsView
                   chats={telegramChats}
@@ -12204,7 +12205,7 @@ function MainApp() {
               )
             ) : currentApp === 'imessage' ? (
               /* iMESSAGE PHONE VIEW */
-              imessageScreen === 'chats' ? (
+              imessageScreen === 'chats' || !activeIMessageChat ? (
                 <IMessageInboxView
                   chats={imessageChats}
                   currentUser={getPersonalUserForApp('imessage')}
@@ -12250,7 +12251,7 @@ function MainApp() {
                 activeIMessageChat && (
                   <IMessageConversationView
                     chat={activeIMessageChat}
-                    totalUnreadCount={imessageChats.reduce((s, c) => s + (c.unreadCount || 0), 0) || 21}
+                    totalUnreadCount={imessageChats.reduce((s, c) => s + (c.unreadCount || 0), 0)}
                     usedAvatars={collectUsedAvatars()}
                     onBack={() => setImessageScreen('chats')}
                     onSendMessage={handleSendIMessage}
@@ -12378,7 +12379,7 @@ function MainApp() {
               )
             ) : currentApp === 'whatsapp_android' ? (
               /* WHATSAPP ANDROID PHONE VIEW */
-              whatsappAndroidScreen === 'chats' ? (
+              whatsappAndroidScreen === 'chats' || !activeWhatsAppAndroidChat ? (
                 <AndroidWhatsAppChatsView
                   chats={whatsappAndroidChats}
                   currentUser={getPersonalUserForApp('whatsapp_android')}
@@ -12587,7 +12588,7 @@ function MainApp() {
               )
             ) : (
               /* TELEGRAM ANDROID PHONE VIEW */
-              telegramAndroidScreen === 'chats' ? (
+              telegramAndroidScreen === 'chats' || !activeTelegramAndroidChat ? (
                 <TelegramChatsView
                   isAndroid
                   chats={telegramAndroidChats}

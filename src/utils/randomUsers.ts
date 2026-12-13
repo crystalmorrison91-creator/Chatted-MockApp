@@ -66,48 +66,84 @@ export const ALL_SUBSCRIPTION_FEATURES: Array<{
   {
     key: 'freeChat',
     label: 'Unlimited Free Chatting',
-    description: 'Subscribed users chat without spending credits'
+    description: 'Send messages across chats without spending credits'
+  },
+  {
+    key: 'allMessagingApps',
+    label: 'All 8 iPhone & Android Apps',
+    description: 'Switch across Messenger, WhatsApp iOS/Android, Telegram iOS/Android, iMessage & TikTok iOS/Android'
+  },
+  {
+    key: 'smartConversationCreator',
+    label: 'Smart Conversation Creator & 8 AI Prompts',
+    description: 'Generate or append 2-month timelines inside new or existing chats with 8 copyable AI prompts'
   },
   {
     key: 'aiChatHistory',
-    label: 'Prompt Chat History Generator',
-    description: 'Create multi-turn realistic chats from prompts'
+    label: 'AI Chat History Generator',
+    description: 'Create multi-turn backdated conversations from custom prompts'
   },
   {
     key: 'bulkScreenshots',
-    label: 'Bulk Screenshot Chat Builder',
-    description: 'Upload one or multiple screenshots to guide chat history'
+    label: 'Bulk Screenshot & Photo Replacer',
+    description: 'Upload and replace multiple screenshots or images across chats'
   },
   {
-    key: 'liveStreamHost',
-    label: 'Live Stream & Custom Video Hosting',
-    description: 'Host live views with custom videos and shareable invite codes'
+    key: 'mediaAndMessageEditing',
+    label: 'Dual-Side Messaging, Text ↔ Image & Dividers',
+    description: 'Switch Me/Contact sender, convert text ↔ image, edit timestamps, reactions & auto date dividers'
+  },
+  {
+    key: 'automatedReplies',
+    label: 'Automated Contact Replies & Styles',
+    description: 'Friend, Co-op, Argument, Casual, Romantic & Custom timed reply styles'
   },
   {
     key: 'groupDiscussions',
-    label: 'Active Topic Group Chats',
-    description: 'Run active multi-member topic groups and channels'
+    label: 'Groups, Channels & Live Topic Discussions',
+    description: 'Create multi-member group chats, channels, invite codes & active topic discussions'
   },
   {
     key: 'voiceNotes',
-    label: 'Narrated Group Voice Notes',
-    description: 'Generate and play realistic group voice recordings'
+    label: 'Voice Notes & Narrated Audio',
+    description: 'Record, send, and play realistic individual and group voice notes'
+  },
+  {
+    key: 'liveStreamHost',
+    label: 'Live Stream Hosting & Group Calls',
+    description: 'Host live video streams, upload custom stream videos & run group calls'
+  },
+  {
+    key: 'storiesAndTikTokProfile',
+    label: 'Stories, Status Updates & TikTok Profile Grid',
+    description: 'Create stories/status updates and customize TikTok profile videos, pinned posts & view counts'
   },
   {
     key: 'customBranding',
-    label: 'Custom App Display Name',
-    description: 'Personalize app display name across your workspace'
+    label: 'Custom Profiles, Wallpapers & Watermarks',
+    description: 'Customize global or per-app avatars, names, handles, wallpapers & app display name'
+  },
+  {
+    key: 'navAndPwaControls',
+    label: 'iPhone/Android Nav Bar, Screen Fit & Cloud Sync',
+    description: 'Choose iPhone/Android nav buttons, Phone Screen Fit, Help Guide, PWA install & cross-device sync'
   }
 ];
 
 export const DEFAULT_SUBSCRIPTION_FEATURES: SubscriptionFeaturesConfig = {
   freeChat: true,
+  allMessagingApps: true,
+  smartConversationCreator: true,
   aiChatHistory: true,
   bulkScreenshots: true,
-  liveStreamHost: true,
+  mediaAndMessageEditing: true,
+  automatedReplies: true,
   groupDiscussions: true,
   voiceNotes: true,
-  customBranding: true
+  liveStreamHost: true,
+  storiesAndTikTokProfile: true,
+  customBranding: true,
+  navAndPwaControls: true
 };
 
 export function hasFeatureAccess(

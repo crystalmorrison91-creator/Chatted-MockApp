@@ -36,6 +36,7 @@ import {
   DEFAULT_PROFILE_NAME,
   getRandomAvatarUrl
 } from '../utils/randomUsers';
+import { formatAccountContact } from '../utils/savedAccounts';
 
 interface MenuTabProps {
   currentUser: User;
@@ -208,7 +209,7 @@ export const MenuTab: React.FC<MenuTabProps> = ({
                 {authUser?.isPremium && <Crown className="w-4 h-4 text-amber-500 shrink-0" />}
               </h2>
               <p className="text-xs text-neutral-500 dark:text-neutral-400 truncate">
-                {authUser?.email || currentUser.handle}
+                {formatAccountContact(authUser) || currentUser.handle}
               </p>
               {onOpenProfile && (
                 <p className="text-[11px] font-semibold text-[#007aff] mt-0.5">

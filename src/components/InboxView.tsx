@@ -63,6 +63,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
   onDismissFriend,
   onRefreshDiscovery,
   onSwitchApp,
+  onOpenProfile,
   onStartGroupCall,
   onStartLiveStream,
   onJoinLiveStream,
@@ -453,8 +454,44 @@ export const InboxView: React.FC<InboxViewProps> = ({
           })}
 
           {filteredChats.length === 0 && (
-            <div className="py-12 text-center text-neutral-400 text-sm">
-              No messages found in this filter.
+            <div className="py-10 px-5 text-center space-y-3">
+              <p className="text-sm font-semibold text-neutral-700 dark:text-neutral-200">
+                {conversations.length === 0
+                  ? 'No chats yet on this account'
+                  : 'No messages found in this filter.'}
+              </p>
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                Customize your profile photo and name, then create a new chat to start messaging.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                {onOpenProfile && (
+                  <button
+                    type="button"
+                    onClick={onOpenProfile}
+                    className="px-3.5 py-2 rounded-full border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800 cursor-pointer"
+                  >
+                    Edit Profile
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={onComposeNew}
+                  className="px-3.5 py-2 rounded-full bg-[#0084fe] text-white text-xs font-bold inline-flex items-center gap-1 hover:opacity-90 cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>New Chat</span>
+                </button>
+                {onOpenSmartCreator && (
+                  <button
+                    type="button"
+                    onClick={onOpenSmartCreator}
+                    className="px-3.5 py-2 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-xs font-bold inline-flex items-center gap-1 hover:opacity-90 cursor-pointer"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Smart Creator</span>
+                  </button>
+                )}
+              </div>
             </div>
           )}
         </div>

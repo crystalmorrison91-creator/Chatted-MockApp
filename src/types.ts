@@ -127,6 +127,8 @@ export type PerAppProfilesMap = Partial<Record<AppType, AppProfileOverride>>;
 export interface SavedAccountEntry {
   uid: string;
   email: string;
+  username?: string;
+  authMethod?: 'email' | 'username' | 'google';
   displayName: string;
   photoUrl?: string;
   role: 'user' | 'admin';
@@ -401,6 +403,8 @@ export type ThemePreference = 'auto' | 'light' | 'dark';
 export interface AuthUser {
   uid: string;
   email: string;
+  username?: string;
+  authMethod?: 'email' | 'username' | 'google';
   displayName: string;
   photoUrl?: string;
   perAppProfiles?: PerAppProfilesMap;
@@ -434,12 +438,18 @@ export interface CreditPackage {
 
 export type SubscriptionFeatureKey =
   | 'freeChat'
+  | 'allMessagingApps'
+  | 'smartConversationCreator'
   | 'aiChatHistory'
   | 'bulkScreenshots'
-  | 'liveStreamHost'
+  | 'mediaAndMessageEditing'
+  | 'automatedReplies'
   | 'groupDiscussions'
   | 'voiceNotes'
-  | 'customBranding';
+  | 'liveStreamHost'
+  | 'storiesAndTikTokProfile'
+  | 'customBranding'
+  | 'navAndPwaControls';
 
 export type SubscriptionFeaturesConfig = Record<SubscriptionFeatureKey, boolean>;
 
@@ -538,11 +548,13 @@ export interface DepositRequest {
   methodId: string;
   methodName: string;
   packageId?: string;
+  paymentType?: 'coins' | 'subscription' | 'bundle';
   amountUsd: number;
   creditsRequested: number;
   includesPremium?: boolean;
+  subscriptionDurationDays?: number;
   referenceNote: string;
-  status: 'pending' | 'approved' | 'rejected';
+  status: 'pending' | 'approved' | 'rejected' | 'declined';
   createdAt: string;
   updatedAt: string;
 }

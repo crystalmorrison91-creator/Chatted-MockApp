@@ -11,7 +11,9 @@
       "passwordSalt": "963ff5dc0b3e63438936415becae9255",
       "createdAt": "2026-11-12T22:39:32.189Z",
       "paidCredits": 99999,
-      "freeCreditsBalance": 0
+      "freeCreditsBalance": 0,
+      "authMethod": "google",
+      "photoUrl": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=200&h=200&fit=crop"
     },
     {
       "uid": "user-crystal",
@@ -88,6 +90,23 @@
       "passwordSalt": "e69c5a469117357045e994433c29d8df",
       "createdAt": "2026-11-22T10:39:10.932Z",
       "lastGiftNote": null
+    },
+    {
+      "uid": "usr_df27958805424bba",
+      "email": "smoke_1797161902074@username.local",
+      "username": "smoke_1797161902074",
+      "authMethod": "username",
+      "displayName": "Smoke Tester",
+      "photoUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop",
+      "perAppProfiles": {},
+      "role": "user",
+      "credits": 10,
+      "paidCredits": 10,
+      "freeCreditsBalance": 0,
+      "isPremium": false,
+      "passwordHash": "14484dedc016a0207a6f9af552d121663fbba6ccc14628a82d413a02e24b90f7ae804dd62464513a838d94f2b0d852cc62df49d733f3fc5fe7e632b23f0cac39",
+      "passwordSalt": "d59cca474a32a2d9668ad4d5e0e19b32",
+      "createdAt": "2026-12-13T11:38:22.178Z"
     }
   ],
   "sessions": {
@@ -106,7 +125,10 @@
     "e45fb63d9e216b6f68cd8f8b93996f466d052e8e10740c1d": "admin-warav91money",
     "9cccf291fab80ab9cd90596f12cb66a00c503135421c9c58": "usr_a3cfceef42024352",
     "9197dbce7ff75ba8a6493e7dffc323670a6e4b6bc51949b2": "usr_525fa17684b47006",
-    "c1bbb9404a99440625104bc26eff85832b0a30cc1661a367": "admin-warav91money"
+    "c1bbb9404a99440625104bc26eff85832b0a30cc1661a367": "admin-warav91money",
+    "74587d38f062aa3ba6383cc1b61c4d939b16f0c562221fc4": "usr_df27958805424bba",
+    "7bea08c93d088a415b537ac35a6ca911e0eefead942f13ae": "admin-warav91money",
+    "92b8a9a9f743a2680e2d8990db1d438443699a7c078c931d": "admin-warav91money"
   },
   "settings": {
     "creditChatEnabled": true,
@@ -128,12 +150,18 @@
     "subscriptionPaymentLink": "",
     "subscriptionFeatures": {
       "freeChat": true,
+      "allMessagingApps": true,
+      "smartConversationCreator": true,
       "aiChatHistory": true,
       "bulkScreenshots": true,
-      "liveStreamHost": true,
+      "mediaAndMessageEditing": true,
+      "automatedReplies": true,
       "groupDiscussions": true,
       "voiceNotes": true,
-      "customBranding": true
+      "liveStreamHost": true,
+      "storiesAndTikTokProfile": true,
+      "customBranding": true,
+      "navAndPwaControls": true
     },
     "packages": [
       {
@@ -142,7 +170,22 @@
         "credits": 50,
         "priceUsd": 5,
         "includesPremium": false,
-        "isActive": true
+        "isActive": true,
+        "features": {
+          "freeChat": false,
+          "allMessagingApps": true,
+          "smartConversationCreator": true,
+          "aiChatHistory": true,
+          "bulkScreenshots": false,
+          "mediaAndMessageEditing": true,
+          "automatedReplies": true,
+          "groupDiscussions": true,
+          "voiceNotes": false,
+          "liveStreamHost": false,
+          "storiesAndTikTokProfile": true,
+          "customBranding": false,
+          "navAndPwaControls": true
+        }
       },
       {
         "id": "pack-pro",
@@ -150,7 +193,22 @@
         "credits": 150,
         "priceUsd": 12,
         "includesPremium": false,
-        "isActive": true
+        "isActive": true,
+        "features": {
+          "freeChat": false,
+          "allMessagingApps": true,
+          "smartConversationCreator": true,
+          "aiChatHistory": true,
+          "bulkScreenshots": true,
+          "mediaAndMessageEditing": true,
+          "automatedReplies": true,
+          "groupDiscussions": true,
+          "voiceNotes": true,
+          "liveStreamHost": true,
+          "storiesAndTikTokProfile": true,
+          "customBranding": true,
+          "navAndPwaControls": true
+        }
       },
       {
         "id": "pack-premium",
@@ -158,7 +216,22 @@
         "credits": 300,
         "priceUsd": 25,
         "includesPremium": true,
-        "isActive": true
+        "isActive": true,
+        "features": {
+          "freeChat": true,
+          "allMessagingApps": true,
+          "smartConversationCreator": true,
+          "aiChatHistory": true,
+          "bulkScreenshots": true,
+          "mediaAndMessageEditing": true,
+          "automatedReplies": true,
+          "groupDiscussions": true,
+          "voiceNotes": true,
+          "liveStreamHost": true,
+          "storiesAndTikTokProfile": true,
+          "customBranding": true,
+          "navAndPwaControls": true
+        }
       }
     ]
   },
@@ -1329,5 +1402,9 @@
     }
   },
   "groups": {},
-  "rememberTokens": {}
+  "rememberTokens": {
+    "rem_c0aecaef62236503d80d4ae8d21af06dfe4e04395c9b9885": "usr_df27958805424bba",
+    "rem_e64284932dd29dce635eff03bb96a777c866ea8470abd9b1": "admin-warav91money",
+    "rem_06fd391d663a0c90a1a07e491d941c744211edb00736791a": "admin-warav91money"
+  }
 }

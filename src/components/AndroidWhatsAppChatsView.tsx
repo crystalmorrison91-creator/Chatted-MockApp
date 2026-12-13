@@ -754,8 +754,42 @@ export const AndroidWhatsAppChatsView: React.FC<AndroidWhatsAppChatsViewProps> =
             </button>
 
             {filteredChats.length === 0 ? (
-              <div className="px-6 py-12 text-center text-sm text-[#667781] dark:text-[#8696a0]">
-                No chats match this filter.
+              <div className="px-6 py-12 text-center space-y-3">
+                <p className="text-sm font-semibold text-neutral-700 dark:text-neutral-200">
+                  {chats.length === 0 ? 'No WhatsApp chats yet' : 'No chats match this filter.'}
+                </p>
+                <p className="text-xs text-[#667781] dark:text-[#8696a0]">
+                  Customize your profile and create a new chat to get started.
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  {onOpenProfile && (
+                    <button
+                      type="button"
+                      onClick={onOpenProfile}
+                      className="px-3.5 py-2 rounded-full border border-neutral-300 dark:border-neutral-700 text-xs font-semibold hover:opacity-85 cursor-pointer"
+                    >
+                      Edit Profile
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setShowNewChatModal(true)}
+                    className="px-4 py-2 bg-[#1dab61] text-white text-xs font-bold rounded-full inline-flex items-center gap-1.5 hover:opacity-90 cursor-pointer"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>New Chat</span>
+                  </button>
+                  {onOpenSmartCreator && (
+                    <button
+                      type="button"
+                      onClick={onOpenSmartCreator}
+                      className="px-3.5 py-2 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-xs font-bold inline-flex items-center gap-1 hover:opacity-90 cursor-pointer"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Smart Creator</span>
+                    </button>
+                  )}
+                </div>
               </div>
             ) : (
               filteredChats.map((chat) => {
