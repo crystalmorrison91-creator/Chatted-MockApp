@@ -39,6 +39,7 @@ import { AI_CONVERSATION_PROMPTS } from '../utils/aiCopyPrompts';
 import { compressImageFileToDataUrl, getRandomAvatarUrl } from '../utils/randomUsers';
 import { showToast } from '../utils/toast';
 import { ImageLightboxModal, isImagePlaceholderText } from './ImageLightboxModal';
+import { BACK_PRIORITY, useDeviceBackHandler } from '../utils/deviceBack';
 
 export interface UploadedQueuePhoto {
   id: string;
@@ -180,6 +181,20 @@ export const SmartConversationCreatorPage: React.FC<SmartConversationCreatorPage
   // Message inline editor state
   const [editingMsgId, setEditingMsgId] = useState<string | null>(null);
   const [lightboxImage, setLightboxImage] = useState<{ url: string; caption?: string } | null>(null);
+
+  useDeviceBackHandler(
+    Boolean(lightboxImage || editingMsgId || hasAnalyzed),
+    () => {
+      if (lightboxImage) {
+        setLightboxImage(null);
+      } else if (editingMsgId) {
+        setEditingMsgId(null);
+      } else if (hasAnalyzed) {
+        setHasAnalyzed(false);
+      }
+    },
+    BACK_PRIORITY.MODAL_INNER
+  );
 
   const multiPhotoInputRef = useRef<HTMLInputElement>(null);
   const replacePhotoInputRef = useRef<HTMLInputElement>(null);

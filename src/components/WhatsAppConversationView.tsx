@@ -14,6 +14,7 @@ import {
   compressImageFileToDataUrl
 } from '../utils/randomUsers';
 import { AndroidStatusBar } from './AndroidChrome';
+import { BACK_PRIORITY, useDeviceBackHandler } from '../utils/deviceBack';
 import {
   ChevronLeft,
   ArrowLeft,
@@ -248,6 +249,39 @@ export const WhatsAppConversationView: React.FC<WhatsAppConversationViewProps> =
   const currentWallpaper = chat.wallpaper || 'default';
   const [customWallpaperUrl, setCustomWallpaperUrl] = useState('');
   const [enableDoodleOverlay, setEnableDoodleOverlay] = useState(true);
+
+  useDeviceBackHandler(
+    Boolean(
+      lightboxImage ||
+        selectedMessageForEdit ||
+        selectedDividerForEdit ||
+        showPhotoModal ||
+        showDividerModal ||
+        showProfileEditModal ||
+        showPlusMenu ||
+        replyingTo
+    ),
+    () => {
+      if (lightboxImage) {
+        setLightboxImage(null);
+      } else if (selectedMessageForEdit) {
+        setSelectedMessageForEdit(null);
+      } else if (selectedDividerForEdit) {
+        setSelectedDividerForEdit(null);
+      } else if (showPhotoModal) {
+        setShowPhotoModal(false);
+      } else if (showDividerModal) {
+        setShowDividerModal(false);
+      } else if (showProfileEditModal) {
+        setShowProfileEditModal(false);
+      } else if (showPlusMenu) {
+        setShowPlusMenu(false);
+      } else if (replyingTo) {
+        setReplyingTo(null);
+      }
+    },
+    BACK_PRIORITY.INBOX_SUBMODAL
+  );
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });

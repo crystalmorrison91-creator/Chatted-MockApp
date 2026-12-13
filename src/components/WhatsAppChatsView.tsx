@@ -3,6 +3,7 @@ import { WhatsAppChat, User, AppType, AuthUser, ThemePreference, Story, NavButto
 import { WhatsAppSettingsTab } from './WhatsAppSettingsTab';
 import { NavBarSelector } from './NavBarSelector';
 import { showToast } from '../utils/toast';
+import { BACK_PRIORITY, useDeviceBackHandler } from '../utils/deviceBack';
 import {
   Camera,
   Plus,
@@ -235,6 +236,38 @@ export const WhatsAppChatsView: React.FC<WhatsAppChatsViewProps> = ({
   const [showLinkedDevicesModal, setShowLinkedDevicesModal] = useState(false);
   const [showStarredModal, setShowStarredModal] = useState(false);
   const [showArchivedModal, setShowArchivedModal] = useState(false);
+
+  const hasOpenSubModal =
+    showNewChatModal ||
+    showNewFilterModal ||
+    showLinkedDevicesModal ||
+    showStarredModal ||
+    showArchivedModal ||
+    showTopDotsMenu ||
+    isSelectMode;
+
+  useDeviceBackHandler(
+    hasOpenSubModal,
+    () => {
+      if (showNewChatModal) setShowNewChatModal(false);
+      else if (showNewFilterModal) setShowNewFilterModal(false);
+      else if (showLinkedDevicesModal) setShowLinkedDevicesModal(false);
+      else if (showStarredModal) setShowStarredModal(false);
+      else if (showArchivedModal) setShowArchivedModal(false);
+      else if (showTopDotsMenu) setShowTopDotsMenu(false);
+      else if (isSelectMode) {
+        setIsSelectMode(false);
+        setSelectedChatIds([]);
+      }
+    },
+    BACK_PRIORITY.INBOX_SUBMODAL
+  );
+
+  useDeviceBackHandler(
+    activeBottomTab !== 'chats',
+    () => setActiveBottomTab('chats'),
+    BACK_PRIORITY.APP_TAB
+  );
 
   // Camera file input ref
   const cameraInputRef = useRef<HTMLInputElement>(null);

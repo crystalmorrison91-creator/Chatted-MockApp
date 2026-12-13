@@ -52,6 +52,7 @@ import { showToast } from '../utils/toast';
 import { ConfirmModal } from './ConfirmModal';
 import { parseApiJson } from '../utils/api';
 import { fetchFirestoreUsersForAdmin } from '../firebase';
+import { BACK_PRIORITY, useDeviceBackHandler } from '../utils/deviceBack';
 import {
   ALL_APP_LABELS,
   ALL_SUBSCRIPTION_FEATURES,
@@ -220,6 +221,13 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activePage, setActivePage] = useState<AdminPageId>('deposit_requests');
   const [loading, setLoading] = useState(true);
+
+  useDeviceBackHandler(mobileMenuOpen, () => setMobileMenuOpen(false), BACK_PRIORITY.CONFIRM_DIALOG);
+  useDeviceBackHandler(
+    activePage !== 'deposit_requests',
+    () => setActivePage('deposit_requests'),
+    BACK_PRIORITY.MODAL_INNER
+  );
 
   const [users, setUsers] = useState<AuthUser[]>([]);
   const [cloudSyncedUids, setCloudSyncedUids] = useState<Set<string>>(new Set());

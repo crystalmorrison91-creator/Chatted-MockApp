@@ -16,6 +16,7 @@ import {
   getRandomAvatarUrl
 } from '../utils/randomUsers';
 import { generateAutoTikTokPosts } from '../utils/autoGenerators';
+import { BACK_PRIORITY, useDeviceBackHandler } from '../utils/deviceBack';
 import {
   UserPlus,
   Search,
@@ -228,6 +229,46 @@ export const AndroidTikTokInboxView: React.FC<AndroidTikTokInboxViewProps> = ({
   const [newPostPinned, setNewPostPinned] = useState(false);
   const [newPostIsVideo, setNewPostIsVideo] = useState(true);
   const addPostFileInputRef = useRef<HTMLInputElement>(null);
+
+  useDeviceBackHandler(
+    Boolean(pendingPostDeleteConfirm),
+    () => {
+      setPendingPostDeleteConfirm(null);
+    },
+    BACK_PRIORITY.CONFIRM_DIALOG
+  );
+
+  useDeviceBackHandler(
+    Boolean(
+      showNewChatModal ||
+        showEditProfileModal ||
+        showAddPostModal ||
+        selectedPostForEdit !== null ||
+        showSettingsSheet ||
+        isPostSelectMode ||
+        showSearchBar
+    ),
+    () => {
+      if (showNewChatModal) {
+        setShowNewChatModal(false);
+      } else if (showEditProfileModal) {
+        setShowEditProfileModal(false);
+      } else if (showAddPostModal) {
+        setShowAddPostModal(false);
+      } else if (selectedPostForEdit !== null) {
+        setSelectedPostForEdit(null);
+      } else if (showSettingsSheet) {
+        setShowSettingsSheet(false);
+      } else if (isPostSelectMode) {
+        setIsPostSelectMode(false);
+        setSelectedPostIds([]);
+      } else if (showSearchBar) {
+        setShowSearchBar(false);
+        setSearchQuery('');
+      }
+    },
+    BACK_PRIORITY.INBOX_SUBMODAL
+  );
 
   const posts = profile.posts || [];
   const pinnedPostsCount = posts.filter((p) => p.pinned).length;
@@ -1054,7 +1095,7 @@ export const AndroidTikTokInboxView: React.FC<AndroidTikTokInboxViewProps> = ({
 
       {/* ================= BOTTOM 5-TAB BAR (matching Android TikTok screenshots) ================= */}
       <div
-        className={`shrink-0 px-2 pt-1.5 pb-1 flex items-center justify-around border-t z-20 ${
+        className={`shrink-0 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center justify-around border-t z-20 ${
           isDarkMode ? 'bg-black border-white/10 text-white' : 'bg-white border-neutral-200 text-[#161823]'
         }`}
       >

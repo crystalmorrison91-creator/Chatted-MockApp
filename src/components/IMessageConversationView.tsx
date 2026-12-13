@@ -9,6 +9,7 @@ import {
 } from '../types';
 import { VoiceNoteBubble } from './VoiceNoteBubble';
 import { ImageLightboxModal, isImagePlaceholderText } from './ImageLightboxModal';
+import { BACK_PRIORITY, useDeviceBackHandler } from '../utils/deviceBack';
 import {
   ChevronLeft,
   ChevronRight,
@@ -138,6 +139,36 @@ export const IMessageConversationView: React.FC<IMessageConversationViewProps> =
   const avatarInputRef = useRef<HTMLInputElement>(null);
   const wallpaperInputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useDeviceBackHandler(
+    Boolean(
+      lightboxImage ||
+        editingMessage ||
+        showPhotoModal ||
+        showDividerModal ||
+        showProfileModal ||
+        showPlusMenu ||
+        replyingTo
+    ),
+    () => {
+      if (lightboxImage) {
+        setLightboxImage(null);
+      } else if (editingMessage) {
+        setEditingMessage(null);
+      } else if (showPhotoModal) {
+        setShowPhotoModal(false);
+      } else if (showDividerModal) {
+        setShowDividerModal(false);
+      } else if (showProfileModal) {
+        setShowProfileModal(false);
+      } else if (showPlusMenu) {
+        setShowPlusMenu(false);
+      } else if (replyingTo) {
+        setReplyingTo(null);
+      }
+    },
+    BACK_PRIORITY.INBOX_SUBMODAL
+  );
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });

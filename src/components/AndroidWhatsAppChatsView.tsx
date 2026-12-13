@@ -6,6 +6,7 @@ import { AndroidStatusBar } from './AndroidChrome';
 import { MemberManager } from './MemberManager';
 import { NavBarSelector } from './NavBarSelector';
 import { showToast } from '../utils/toast';
+import { BACK_PRIORITY, useDeviceBackHandler } from '../utils/deviceBack';
 import {
   SAMPLE_GROUP_TOPICS,
   generateRandomGroupMembers,
@@ -206,6 +207,42 @@ export const AndroidWhatsAppChatsView: React.FC<AndroidWhatsAppChatsViewProps> =
   const [activeCallOverlay, setActiveCallOverlay] = useState<{ name: string; isVideo: boolean } | null>(null);
   const [showTextStatusModal, setShowTextStatusModal] = useState(false);
   const [textStatusInput, setTextStatusInput] = useState('');
+
+  const hasOpenSubModal =
+    Boolean(activeCallOverlay) ||
+    showTextStatusModal ||
+    showNewChatModal ||
+    showAddFilterModal ||
+    showArchivedModal ||
+    showLinkedModal ||
+    showStarredModal ||
+    showOverflowMenu ||
+    isSelectMode;
+
+  useDeviceBackHandler(
+    hasOpenSubModal,
+    () => {
+      if (activeCallOverlay) setActiveCallOverlay(null);
+      else if (showTextStatusModal) setShowTextStatusModal(false);
+      else if (showNewChatModal) setShowNewChatModal(false);
+      else if (showAddFilterModal) setShowAddFilterModal(false);
+      else if (showArchivedModal) setShowArchivedModal(false);
+      else if (showLinkedModal) setShowLinkedModal(false);
+      else if (showStarredModal) setShowStarredModal(false);
+      else if (showOverflowMenu) setShowOverflowMenu(false);
+      else if (isSelectMode) {
+        setIsSelectMode(false);
+        setSelectedChatIds([]);
+      }
+    },
+    BACK_PRIORITY.INBOX_SUBMODAL
+  );
+
+  useDeviceBackHandler(
+    activeTab !== 'chats',
+    () => setActiveTab('chats'),
+    BACK_PRIORITY.APP_TAB
+  );
 
   const regularAndGroupChats = chats.filter((c) => !c.isChannel);
   const channelChats = chats.filter((c) => c.isChannel);
@@ -1251,7 +1288,7 @@ export const AndroidWhatsAppChatsView: React.FC<AndroidWhatsAppChatsViewProps> =
 
       {/* ================= BOTTOM 4-TAB BAR (matching image_f3e3bad6.png) ================= */}
       <div
-        className={`shrink-0 px-2 pt-2 pb-1.5 flex items-center justify-around border-t z-20 ${
+        className={`shrink-0 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center justify-around border-t z-20 ${
           isDarkMode
             ? 'bg-[#0b141a] border-white/[0.06] text-white'
             : 'bg-white border-black/[0.06] text-[#111b21]'

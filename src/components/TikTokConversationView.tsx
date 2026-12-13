@@ -10,6 +10,7 @@ import {
 import { VoiceNoteBubble } from './VoiceNoteBubble';
 import { AndroidStatusBar } from './AndroidChrome';
 import { ImageLightboxModal, isImagePlaceholderText } from './ImageLightboxModal';
+import { BACK_PRIORITY, useDeviceBackHandler } from '../utils/deviceBack';
 import {
   ChevronLeft,
   ArrowLeft,
@@ -154,6 +155,33 @@ export const TikTokConversationView: React.FC<TikTokConversationViewProps> = ({
   const avatarInputRef = useRef<HTMLInputElement>(null);
   const wallpaperInputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useDeviceBackHandler(
+    Boolean(
+      lightboxImage ||
+        editingMessage ||
+        showPhotoModal ||
+        showDividerModal ||
+        showProfileModal ||
+        replyingTo
+    ),
+    () => {
+      if (lightboxImage) {
+        setLightboxImage(null);
+      } else if (editingMessage) {
+        setEditingMessage(null);
+      } else if (showPhotoModal) {
+        setShowPhotoModal(false);
+      } else if (showDividerModal) {
+        setShowDividerModal(false);
+      } else if (showProfileModal) {
+        setShowProfileModal(false);
+      } else if (replyingTo) {
+        setReplyingTo(null);
+      }
+    },
+    BACK_PRIORITY.INBOX_SUBMODAL
+  );
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });

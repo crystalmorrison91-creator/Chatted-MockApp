@@ -40,6 +40,7 @@ import {
   Moon
 } from 'lucide-react';
 import { showToast } from '../utils/toast';
+import { BACK_PRIORITY, useDeviceBackHandler } from '../utils/deviceBack';
 import { PWAInstallButton } from './PWAInstallButton';
 import { MemberManager } from './MemberManager';
 import { NavBarSelector } from './NavBarSelector';
@@ -186,6 +187,22 @@ export const TelegramChatsView: React.FC<TelegramChatsViewProps> = ({
   const [newChannelDesc, setNewChannelDesc] = useState('');
   const newChatAvatarFileRef = useRef<HTMLInputElement>(null);
   const personalAvatarFileRef = useRef<HTMLInputElement>(null);
+
+  useDeviceBackHandler(
+    showNewChatModal || editingIdentity || isEditMode,
+    () => {
+      if (showNewChatModal) setShowNewChatModal(false);
+      else if (editingIdentity) setEditingIdentity(false);
+      else if (isEditMode) setIsEditMode(false);
+    },
+    BACK_PRIORITY.INBOX_SUBMODAL
+  );
+
+  useDeviceBackHandler(
+    activeBottomTab !== 'chats',
+    () => setActiveBottomTab('chats'),
+    BACK_PRIORITY.APP_TAB
+  );
 
   // Filtered chats based on tab and search (pinned first)
   const filteredChats = chats
@@ -1299,7 +1316,7 @@ export const TelegramChatsView: React.FC<TelegramChatsViewProps> = ({
                         onDeleteStory(story.id);
                       }}
                       className={`absolute -top-1 -right-1 w-4.5 h-4.5 rounded-full bg-red-600 text-white flex items-center justify-center shadow cursor-pointer transition ${
-                        isEditMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                        isEditMode ? 'opacity-100' : 'opacity-80 sm:opacity-0 sm:group-hover:opacity-100'
                       }`}
                       title="Delete story"
                     >
@@ -1522,7 +1539,7 @@ export const TelegramChatsView: React.FC<TelegramChatsViewProps> = ({
 
       {/* 7. Bottom Navigation Tab Bar (Contacts, Chats, Settings) */}
       <div
-        className={`border-t px-6 pt-2 pb-[max(0.85rem,env(safe-area-inset-bottom))] flex items-center justify-around backdrop-blur-md z-20 ${
+        className={`shrink-0 border-t px-6 pt-2 pb-[max(0.85rem,env(safe-area-inset-bottom))] flex items-center justify-around backdrop-blur-md z-20 ${
           isLiteMode ? 'border-[#c6c6c8]/60 bg-[#f8f8f8]/95' : 'border-[#1c1c1e] bg-[#000000]'
         }`}
       >

@@ -37,6 +37,7 @@ import {
   getRandomAvatarUrl
 } from '../utils/randomUsers';
 import { formatAccountContact } from '../utils/savedAccounts';
+import { BACK_PRIORITY, useDeviceBackHandler } from '../utils/deviceBack';
 
 interface MenuTabProps {
   currentUser: User;
@@ -118,6 +119,14 @@ export const MenuTab: React.FC<MenuTabProps> = ({
   const [editingIdentity, setEditingIdentity] = React.useState(false);
   const [draftName, setDraftName] = React.useState(currentUser.name || DEFAULT_PROFILE_NAME);
   const [profileScope, setProfileScope] = React.useState<'app' | 'all'>('app');
+
+  useDeviceBackHandler(
+    editingIdentity,
+    () => {
+      setEditingIdentity(false);
+    },
+    BACK_PRIORITY.INBOX_SUBMODAL
+  );
 
   const handleAvatarFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

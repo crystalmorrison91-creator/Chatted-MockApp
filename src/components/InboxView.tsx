@@ -241,7 +241,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
                       e.stopPropagation();
                       onDeleteStory(s.id);
                     }}
-                    className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-600/90 hover:bg-red-600 text-white flex items-center justify-center shadow-xs opacity-0 group-hover:opacity-100 transition cursor-pointer"
+                    className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-600/90 hover:bg-red-600 text-white flex items-center justify-center shadow-xs opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition cursor-pointer"
                     title="Delete story"
                   >
                     <Trash2 className="w-2.5 h-2.5" />

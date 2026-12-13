@@ -57,6 +57,7 @@ import {
   getRandomAvatarUrl
 } from '../utils/randomUsers';
 import { generateAutoTikTokPosts } from '../utils/autoGenerators';
+import { BACK_PRIORITY, useDeviceBackHandler } from '../utils/deviceBack';
 
 function parseViewsCount(raw: string): number {
   const s = String(raw || '0').trim().toUpperCase();
@@ -224,6 +225,46 @@ export const TikTokInboxView: React.FC<TikTokInboxViewProps> = ({
   const [newVoiceNotes, setNewVoiceNotes] = useState(true);
   const [newMembers, setNewMembers] = useState<User[]>(() => generateRandomGroupMembers(4));
   const newAvatarInputRef = useRef<HTMLInputElement>(null);
+
+  useDeviceBackHandler(
+    Boolean(pendingConfirm),
+    () => {
+      setPendingConfirm(null);
+    },
+    BACK_PRIORITY.CONFIRM_DIALOG
+  );
+
+  useDeviceBackHandler(
+    Boolean(
+      showNewModal ||
+        showEditProfile ||
+        showAddPostModal ||
+        activePostId !== null ||
+        showHeaderMenu ||
+        isSelectingPosts ||
+        searchOpen
+    ),
+    () => {
+      if (showNewModal) {
+        setShowNewModal(false);
+      } else if (showEditProfile) {
+        setShowEditProfile(false);
+      } else if (showAddPostModal) {
+        setShowAddPostModal(false);
+      } else if (activePostId !== null) {
+        setActivePostId(null);
+      } else if (showHeaderMenu) {
+        setShowHeaderMenu(false);
+      } else if (isSelectingPosts) {
+        setIsSelectingPosts(false);
+        setSelectedPostIds([]);
+      } else if (searchOpen) {
+        setSearchOpen(false);
+        setSearchQuery('');
+      }
+    },
+    BACK_PRIORITY.INBOX_SUBMODAL
+  );
 
   const totalUnread = chats.reduce((sum, c) => sum + (c.unreadCount || 0), 0);
 
@@ -1101,7 +1142,7 @@ export const TikTokInboxView: React.FC<TikTokInboxViewProps> = ({
                         className={`p-1.5 rounded-full transition cursor-pointer ${
                           chat.isPinned
                             ? 'text-[#fe2c55] bg-[#fe2c55]/10'
-                            : 'opacity-0 group-hover/ttrow:opacity-100 hover:bg-neutral-500/15 text-[#8e8e93] hover:text-[#fe2c55]'
+                            : 'opacity-75 sm:opacity-0 sm:group-hover/ttrow:opacity-100 hover:bg-neutral-500/15 text-[#8e8e93] hover:text-[#fe2c55]'
                         }`}
                         title={chat.isPinned ? 'Unpin conversation' : 'Pin conversation'}
                       >
@@ -1410,7 +1451,7 @@ export const TikTokInboxView: React.FC<TikTokInboxViewProps> = ({
 
       {/* 3. TikTok Bottom 5-Tab Navigation */}
       <div
-        className={`border-t px-2 pt-1.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] grid grid-cols-5 items-center z-20 ${
+        className={`shrink-0 border-t px-2 pt-1.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] grid grid-cols-5 items-center z-20 ${
           isDarkMode ? 'bg-black border-white/10 text-white' : 'bg-white border-neutral-200 text-black'
         }`}
       >

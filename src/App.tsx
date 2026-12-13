@@ -132,6 +132,13 @@ import {
 import { generateAutoChatsForApp } from './utils/autoGenerators';
 import { AndroidNavBar } from './components/AndroidChrome';
 import { parseApiJson } from './utils/api';
+import { Capacitor } from '@capacitor/core';
+import { App as CapacitorApp } from '@capacitor/app';
+import {
+  BACK_PRIORITY,
+  runTopDeviceBackHandler,
+  useDeviceBackHandler
+} from './utils/deviceBack';
 import { Smartphone, Monitor, Layers, Maximize2, Minimize2, Coins, Shield, User as UserIcon, FileText } from 'lucide-react';
 
 class AppErrorBoundary extends React.Component<
@@ -10139,45 +10146,156 @@ function MainApp() {
     ]
   );
 
-  const handleNavBarBack = useCallback(() => {
-    if (currentApp === 'messenger') {
-      if (currentScreen === 'conversation') setCurrentScreen('inbox');
-      else if (activeTab !== 'chats') setActiveTab('chats');
-      else setShowAppSwitcherModal(true);
-    } else if (currentApp === 'whatsapp') {
-      if (whatsappScreen === 'conversation') setWhatsappScreen('chats');
-      else setShowAppSwitcherModal(true);
-    } else if (currentApp === 'telegram') {
-      if (telegramScreen === 'conversation') setTelegramScreen('chats');
-      else setShowAppSwitcherModal(true);
-    } else if (currentApp === 'imessage') {
-      if (imessageScreen === 'conversation') setImessageScreen('chats');
-      else setShowAppSwitcherModal(true);
-    } else if (currentApp === 'tiktok') {
-      if (tiktokScreen !== 'inbox') setTiktokScreen('inbox');
-      else setShowAppSwitcherModal(true);
-    } else if (currentApp === 'whatsapp_android') {
-      if (whatsappAndroidScreen === 'conversation') setWhatsappAndroidScreen('chats');
-      else setShowAppSwitcherModal(true);
-    } else if (currentApp === 'tiktok_android') {
-      if (tiktokAndroidScreen !== 'inbox') setTiktokAndroidScreen('inbox');
-      else setShowAppSwitcherModal(true);
-    } else if (currentApp === 'telegram_android') {
-      if (telegramAndroidScreen === 'conversation') setTelegramAndroidScreen('chats');
-      else setShowAppSwitcherModal(true);
+  const lastRootBackAtRef = useRef<number>(0);
+  const allowBrowserExitRef = useRef<boolean>(false);
+
+  const isInPhoneConversation =
+    !isDesktopView &&
+    ((currentApp === 'messenger' && currentScreen === 'conversation') ||
+      (currentApp === 'whatsapp' && whatsappScreen === 'conversation') ||
+      (currentApp === 'telegram' && telegramScreen === 'conversation') ||
+      (currentApp === 'imessage' && imessageScreen === 'conversation') ||
+      (currentApp === 'tiktok' && tiktokScreen === 'conversation') ||
+      (currentApp === 'whatsapp_android' && whatsappAndroidScreen === 'conversation') ||
+      (currentApp === 'tiktok_android' && tiktokAndroidScreen === 'conversation') ||
+      (currentApp === 'telegram_android' && telegramAndroidScreen === 'conversation'));
+
+  const isInNonChatRootTab =
+    (currentApp === 'messenger' && (isDesktopView || currentScreen === 'inbox') && activeTab !== 'chats') ||
+    (currentApp === 'tiktok' && tiktokScreen === 'profile') ||
+    (currentApp === 'tiktok_android' && tiktokAndroidScreen === 'profile');
+
+  useDeviceBackHandler(Boolean(pendingDeleteConfirm), () => setPendingDeleteConfirm(null), BACK_PRIORITY.CONFIRM_DIALOG);
+  useDeviceBackHandler(showHelpModal, () => setShowHelpModal(false), BACK_PRIORITY.ROOT_MODAL);
+  useDeviceBackHandler(showAdminModal, () => {
+    setShowAdminModal(false);
+    if (authToken) refreshMe(authToken);
+  }, BACK_PRIORITY.ROOT_MODAL);
+  useDeviceBackHandler(showWalletModal, () => {
+    setShowWalletModal(false);
+    if (authToken) refreshMe(authToken);
+  }, BACK_PRIORITY.ROOT_MODAL);
+  useDeviceBackHandler(showAppProfileModal, () => setShowAppProfileModal(false), BACK_PRIORITY.ROOT_MODAL);
+  useDeviceBackHandler(showSmartCreatorPage, () => {
+    setShowSmartCreatorPage(false);
+    setSmartCreatorTargetChat(null);
+  }, BACK_PRIORITY.ROOT_MODAL);
+  useDeviceBackHandler(showHistoryGeneratorModal, () => setShowHistoryGeneratorModal(false), BACK_PRIORITY.ROOT_MODAL);
+  useDeviceBackHandler(Boolean(profileModalUser), () => setProfileModalUser(null), BACK_PRIORITY.ROOT_MODAL);
+  useDeviceBackHandler(showComposeModal, () => setShowComposeModal(false), BACK_PRIORITY.ROOT_MODAL);
+  useDeviceBackHandler(showJoinGroupModal, () => setShowJoinGroupModal(false), BACK_PRIORITY.ROOT_MODAL);
+  useDeviceBackHandler(showJoinLiveModal, () => setShowJoinLiveModal(false), BACK_PRIORITY.ROOT_MODAL);
+  useDeviceBackHandler(Boolean(liveCallModal || joinedLiveRoom), () => {
+    setLiveCallModal(null);
+    setJoinedLiveRoom(null);
+  }, BACK_PRIORITY.ROOT_MODAL);
+  useDeviceBackHandler(Boolean(callModal), () => setCallModal(null), BACK_PRIORITY.ROOT_MODAL);
+  useDeviceBackHandler(activeStoryView !== null, () => setActiveStoryView(null), BACK_PRIORITY.ROOT_MODAL);
+  useDeviceBackHandler(createStoryTarget !== null, () => setCreateStoryTarget(null), BACK_PRIORITY.ROOT_MODAL);
+  useDeviceBackHandler(showMetaAi, () => setShowMetaAi(false), BACK_PRIORITY.ROOT_MODAL);
+  useDeviceBackHandler(showAppSwitcherModal, () => setShowAppSwitcherModal(false), BACK_PRIORITY.ROOT_MODAL);
+
+  useDeviceBackHandler(
+    isInPhoneConversation,
+    () => {
+      if (currentApp === 'messenger') setCurrentScreen('inbox');
+      else if (currentApp === 'whatsapp') setWhatsappScreen('chats');
+      else if (currentApp === 'telegram') setTelegramScreen('chats');
+      else if (currentApp === 'imessage') setImessageScreen('chats');
+      else if (currentApp === 'tiktok') setTiktokScreen('inbox');
+      else if (currentApp === 'whatsapp_android') setWhatsappAndroidScreen('chats');
+      else if (currentApp === 'tiktok_android') setTiktokAndroidScreen('inbox');
+      else if (currentApp === 'telegram_android') setTelegramAndroidScreen('chats');
+    },
+    BACK_PRIORITY.CONVERSATION
+  );
+
+  useDeviceBackHandler(
+    isInNonChatRootTab,
+    () => {
+      if (currentApp === 'messenger') setActiveTab('chats');
+      else if (currentApp === 'tiktok') setTiktokScreen('inbox');
+      else if (currentApp === 'tiktok_android') setTiktokAndroidScreen('inbox');
+    },
+    BACK_PRIORITY.APP_TAB
+  );
+
+  useEffect(() => {
+    if (Capacitor.isNativePlatform()) {
+      let removed = false;
+      let handlePromise: Promise<{ remove: () => Promise<void> }> | null = null;
+      try {
+        handlePromise = CapacitorApp.addListener('backButton', () => {
+          if (runTopDeviceBackHandler()) return;
+          const now = Date.now();
+          if (now - lastRootBackAtRef.current < 2000) {
+            CapacitorApp.exitApp().catch(() => {});
+          } else {
+            lastRootBackAtRef.current = now;
+            showToast('Press back again to exit app', '⬅️');
+          }
+        });
+        handlePromise.catch(() => {});
+      } catch {}
+      return () => {
+        removed = true;
+        if (handlePromise) {
+          void handlePromise.then((h) => (removed ? h.remove() : Promise.resolve())).catch(() => {});
+        }
+      };
     }
-  }, [
-    currentApp,
-    currentScreen,
-    activeTab,
-    whatsappScreen,
-    telegramScreen,
-    imessageScreen,
-    tiktokScreen,
-    whatsappAndroidScreen,
-    tiktokAndroidScreen,
-    telegramAndroidScreen
-  ]);
+
+    if (typeof window === 'undefined') return;
+    const GUARD_KEY = '__chattedBackGuard';
+    const ensureHistoryGuard = () => {
+      if (allowBrowserExitRef.current) return;
+      try {
+        const rawState = window.history.state;
+        const baseState =
+          rawState && typeof rawState === 'object' && !Array.isArray(rawState)
+            ? (rawState as Record<string, unknown>)
+            : {};
+        if (!baseState[GUARD_KEY]) {
+          window.history.pushState({ ...baseState, [GUARD_KEY]: true }, '', window.location.href);
+        }
+      } catch {}
+    };
+
+    ensureHistoryGuard();
+    const onInteract = () => ensureHistoryGuard();
+    const onPopState = () => {
+      if (allowBrowserExitRef.current) return;
+      if (runTopDeviceBackHandler()) {
+        ensureHistoryGuard();
+        return;
+      }
+      const now = Date.now();
+      if (now - lastRootBackAtRef.current < 2000) {
+        allowBrowserExitRef.current = true;
+        window.setTimeout(() => {
+          allowBrowserExitRef.current = false;
+        }, 1200);
+        return;
+      }
+      lastRootBackAtRef.current = now;
+      showToast('Press back again to leave app', '⬅️');
+      ensureHistoryGuard();
+    };
+
+    window.addEventListener('pointerdown', onInteract, { passive: true });
+    window.addEventListener('keydown', onInteract, { passive: true });
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      window.removeEventListener('pointerdown', onInteract);
+      window.removeEventListener('keydown', onInteract);
+      window.removeEventListener('popstate', onPopState);
+    };
+  }, []);
+
+  const handleNavBarBack = useCallback(() => {
+    if (runTopDeviceBackHandler()) return;
+    setShowAppSwitcherModal(true);
+  }, []);
 
   const handleNavBarHome = useCallback(() => {
     if (currentApp === 'messenger') {
@@ -10415,12 +10533,10 @@ function MainApp() {
       style={{
         backgroundColor: isPhoneScreenFit && !isDesktopView ? navTheme.bgHex : undefined
       }}
-      className={`w-full flex flex-col items-center justify-center select-none transition-colors relative ${
-        isDesktopView
-          ? 'min-h-screen bg-[#f0f2f5] dark:bg-neutral-950 p-0 sm:p-4'
-          : isPhoneScreenFit
-          ? 'h-[100dvh] overflow-hidden p-0'
-          : 'min-h-screen bg-[#f0f2f5] dark:bg-neutral-950 p-0 sm:p-4'
+      className={`h-[100dvh] w-full overflow-hidden flex flex-col items-center select-none transition-colors relative ${
+        isPhoneScreenFit && !isDesktopView
+          ? 'p-0'
+          : 'bg-[#f0f2f5] dark:bg-neutral-950 p-0 sm:px-4 sm:pb-4 sm:pt-1'
       }`}
     >
       {websiteWatermarkText && (
@@ -10439,10 +10555,15 @@ function MainApp() {
         </div>
       )}
       <OfflineIndicator />
-      {/* Top Floating Viewport Control (Desktop Bar - hidden when Phone Screen Fit active unless Desktop Split View is enabled) */}
-      {(!isPhoneScreenFit || isDesktopView) && (
-        <div className="hidden sm:flex items-center justify-between w-full max-w-5xl px-4 py-2 text-xs text-neutral-500 font-medium">
-          <div className="flex items-center gap-2">
+      {/* Top Viewport Control Bar (Always visible on sm+ so all desktop/tablet actions stay accessible without overflow) */}
+      <div
+        className={`hidden sm:flex shrink-0 flex-wrap items-center justify-between gap-2 text-xs text-neutral-500 font-medium z-30 ${
+          isPhoneScreenFit && !isDesktopView
+            ? 'w-full px-4 py-1.5 border-b border-black/10 dark:border-white/10 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md'
+            : 'w-full max-w-5xl px-1 py-1.5'
+        }`}
+      >
+        <div className="flex items-center gap-2 shrink-0">
             {/* Active app indicator */}
             <span className="font-bold text-[#0064e0] text-sm">
               {effectiveAppName} ·{' '}
@@ -10466,7 +10587,7 @@ function MainApp() {
             <span>8-App Switcher Active</span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             {/* User App Profile Button */}
             {(() => {
               const activeTopProfile = getPersonalUserForApp(currentApp);
@@ -10543,7 +10664,7 @@ function MainApp() {
             {/* Phone Screen Fit Toggle */}
             <button
               onClick={togglePhoneScreenFit}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-semibold shadow-2xs transition ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-semibold shadow-2xs transition cursor-pointer ${
                 isPhoneScreenFit
                   ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-300 dark:border-emerald-700'
                   : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-200 border-neutral-200 dark:border-neutral-800'
@@ -10566,7 +10687,7 @@ function MainApp() {
             {/* Desktop/Phone View toggle */}
             <button
               onClick={() => setIsDesktopView(!isDesktopView)}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg shadow-2xs hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-200 transition"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg shadow-2xs hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-200 transition cursor-pointer"
             >
               {isDesktopView ? (
                 <>
@@ -10582,18 +10703,17 @@ function MainApp() {
             </button>
           </div>
         </div>
-      )}
 
       {/* Main Container: either Phone Mockup or Desktop Split View */}
       {isDesktopView ? (
         /* ================= DESKTOP SPLIT VIEW ================= */
-        <div className="w-full max-w-5xl h-[92vh] max-h-[850px] bg-white dark:bg-neutral-900 rounded-3xl shadow-2xl border border-neutral-200/80 dark:border-neutral-800 overflow-hidden flex flex-col">
+        <div className="w-full max-w-5xl flex-1 min-h-0 max-h-[860px] bg-white dark:bg-neutral-900 rounded-none sm:rounded-3xl shadow-2xl border border-neutral-200/80 dark:border-neutral-800 overflow-hidden flex flex-col">
           <div className="flex-1 min-h-0 flex overflow-hidden">
           {currentApp === 'messenger' ? (
             /* MESSENGER DESKTOP SPLIT */
             <>
               {/* Left Sidebar: Inbox / Tabs */}
-              <div className="w-[360px] border-r border-neutral-200 dark:border-neutral-800 flex flex-col h-full overflow-hidden">
+              <div className="relative w-[42%] sm:w-[270px] md:w-[320px] lg:w-[360px] shrink-0 border-r border-neutral-200 dark:border-neutral-800 flex flex-col h-full overflow-hidden">
                 {activeTab === 'chats' && (
                   <InboxView
                     conversations={conversations}
@@ -10724,7 +10844,7 @@ function MainApp() {
               </div>
 
               {/* Right Pane: Conversation */}
-              <div className="flex-1 flex flex-col h-full bg-white dark:bg-neutral-900">
+              <div className="flex-1 min-w-0 flex flex-col h-full overflow-hidden bg-white dark:bg-neutral-900">
                 {activeConversation ? (
                   <ConversationView
                     conversation={activeConversation}
@@ -10801,7 +10921,7 @@ function MainApp() {
             /* WHATSAPP DESKTOP SPLIT */
             <>
               {/* Left Sidebar: WhatsApp Chats List ("Front Page") */}
-              <div className="w-[360px] border-r border-neutral-200 dark:border-neutral-800 flex flex-col h-full overflow-hidden">
+              <div className="w-[42%] sm:w-[270px] md:w-[320px] lg:w-[360px] shrink-0 border-r border-neutral-200 dark:border-neutral-800 flex flex-col h-full overflow-hidden">
                 <WhatsAppChatsView
                   chats={whatsappChats}
                   currentUser={getPersonalUserForApp('whatsapp')}
@@ -10872,7 +10992,7 @@ function MainApp() {
               </div>
 
               {/* Right Pane: WhatsApp Conversation ("Back Page") */}
-              <div className="flex-1 flex flex-col h-full">
+              <div className="flex-1 min-w-0 flex flex-col h-full overflow-hidden">
                 {activeWhatsAppChat ? (
                   <WhatsAppConversationView
                     chat={activeWhatsAppChat}
@@ -10959,7 +11079,7 @@ function MainApp() {
             <>
               {/* Left Sidebar: Telegram Chats List ("Front Page") */}
               <div
-                className={`w-[360px] border-r flex flex-col h-full overflow-hidden ${
+                className={`w-[42%] sm:w-[270px] md:w-[320px] lg:w-[360px] shrink-0 border-r flex flex-col h-full overflow-hidden ${
                   telegramLiteMode ? 'border-neutral-200 bg-white' : 'border-white/10 bg-[#000000]'
                 }`}
               >
@@ -11029,7 +11149,7 @@ function MainApp() {
 
               {/* Right Pane: Telegram Conversation ("Back Page") */}
               <div
-                className={`flex-1 flex flex-col h-full ${
+                className={`flex-1 min-w-0 flex flex-col h-full overflow-hidden ${
                   telegramLiteMode ? 'bg-white' : 'bg-[#0e0e12]'
                 }`}
               >
@@ -11105,7 +11225,7 @@ function MainApp() {
             /* iMESSAGE DESKTOP SPLIT */
             <>
               <div
-                className={`w-[360px] border-r flex flex-col h-full overflow-hidden ${
+                className={`w-[42%] sm:w-[270px] md:w-[320px] lg:w-[360px] shrink-0 border-r flex flex-col h-full overflow-hidden ${
                   isDarkMode ? 'border-white/10 bg-black' : 'border-neutral-200 bg-white'
                 }`}
               >
@@ -11151,7 +11271,7 @@ function MainApp() {
                 />
               </div>
 
-              <div className="flex-1 flex flex-col h-full">
+              <div className="flex-1 min-w-0 flex flex-col h-full overflow-hidden">
                 {activeIMessageChat ? (
                   <IMessageConversationView
                     chat={activeIMessageChat}
@@ -11229,7 +11349,7 @@ function MainApp() {
             /* TIKTOK DESKTOP SPLIT */
             <>
               <div
-                className={`w-[360px] border-r flex flex-col h-full overflow-hidden ${
+                className={`w-[42%] sm:w-[270px] md:w-[320px] lg:w-[360px] shrink-0 border-r flex flex-col h-full overflow-hidden ${
                   isDarkMode ? 'border-white/10 bg-black' : 'border-neutral-200 bg-white'
                 }`}
               >
@@ -11278,7 +11398,7 @@ function MainApp() {
                 />
               </div>
 
-              <div className="flex-1 flex flex-col h-full">
+              <div className="flex-1 min-w-0 flex flex-col h-full overflow-hidden">
                 {activeTikTokChat ? (
                   <TikTokConversationView
                     chat={activeTikTokChat}
@@ -11345,7 +11465,7 @@ function MainApp() {
             /* WHATSAPP ANDROID DESKTOP SPLIT */
             <>
               <div
-                className={`w-[360px] border-r flex flex-col h-full overflow-hidden ${
+                className={`w-[42%] sm:w-[270px] md:w-[320px] lg:w-[360px] shrink-0 border-r flex flex-col h-full overflow-hidden ${
                   isDarkMode ? 'border-white/10 bg-[#0b141a]' : 'border-neutral-200 bg-white'
                 }`}
               >
@@ -11418,7 +11538,7 @@ function MainApp() {
                 />
               </div>
 
-              <div className="flex-1 flex flex-col h-full">
+              <div className="flex-1 min-w-0 flex flex-col h-full overflow-hidden">
                 {activeWhatsAppAndroidChat ? (
                   <WhatsAppConversationView
                     chat={activeWhatsAppAndroidChat}
@@ -11503,7 +11623,7 @@ function MainApp() {
             /* TIKTOK ANDROID DESKTOP SPLIT */
             <>
               <div
-                className={`w-[360px] border-r flex flex-col h-full overflow-hidden ${
+                className={`w-[42%] sm:w-[270px] md:w-[320px] lg:w-[360px] shrink-0 border-r flex flex-col h-full overflow-hidden ${
                   isDarkMode ? 'border-white/10 bg-black' : 'border-neutral-200 bg-white'
                 }`}
               >
@@ -11552,7 +11672,7 @@ function MainApp() {
                 />
               </div>
 
-              <div className="flex-1 flex flex-col h-full">
+              <div className="flex-1 min-w-0 flex flex-col h-full overflow-hidden">
                 {activeTikTokAndroidChat ? (
                   <TikTokConversationView
                     chat={activeTikTokAndroidChat}
@@ -11620,7 +11740,7 @@ function MainApp() {
             /* TELEGRAM ANDROID DESKTOP SPLIT */
             <>
               <div
-                className={`w-[360px] border-r flex flex-col h-full overflow-hidden ${
+                className={`w-[42%] sm:w-[270px] md:w-[320px] lg:w-[360px] shrink-0 border-r flex flex-col h-full overflow-hidden ${
                   telegramLiteMode ? 'border-neutral-200 bg-white' : 'border-white/10 bg-[#17212b]'
                 }`}
               >
@@ -11690,7 +11810,7 @@ function MainApp() {
               </div>
 
               <div
-                className={`flex-1 flex flex-col h-full ${
+                className={`flex-1 min-w-0 flex flex-col h-full overflow-hidden ${
                   telegramLiteMode ? 'bg-white' : 'bg-[#0e1621]'
                 }`}
               >
@@ -11781,13 +11901,13 @@ function MainApp() {
         </div>
       ) : (
         /* ================= PHONE VIEW (SCREENSHOT ACCURATE) ================= */
-        <div className={`w-full h-[100dvh] bg-white dark:bg-neutral-900 relative overflow-hidden flex flex-col transition-all ${
+        <div className={`w-full flex-1 min-h-0 bg-white dark:bg-neutral-900 relative overflow-hidden flex flex-col transition-all ${
           isPhoneScreenFit
             ? 'max-w-none rounded-none border-0 shadow-none'
-            : 'max-w-md sm:h-[844px] sm:rounded-[40px] shadow-2xl border-0 sm:border-[8px] sm:border-neutral-800 dark:sm:border-neutral-800'
+            : 'max-w-md sm:max-h-[844px] sm:my-auto sm:rounded-[40px] shadow-2xl border-0 sm:border-[8px] sm:border-neutral-800 dark:sm:border-neutral-800'
         }`}>
           {/* Main Viewport Content */}
-          <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+          <div className="flex-1 min-h-0 flex flex-col overflow-hidden relative">
             {currentApp === 'messenger' ? (
               /* MESSENGER PHONE VIEW */
               currentScreen === 'inbox' || !activeConversation ? (

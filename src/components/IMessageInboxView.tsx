@@ -31,6 +31,7 @@ import {
   HelpCircle
 } from 'lucide-react';
 import { showToast } from '../utils/toast';
+import { BACK_PRIORITY, useDeviceBackHandler } from '../utils/deviceBack';
 import { PWAInstallButton } from './PWAInstallButton';
 import { MemberManager } from './MemberManager';
 import { NavBarSelector } from './NavBarSelector';
@@ -188,6 +189,17 @@ export const IMessageInboxView: React.FC<IMessageInboxViewProps> = ({
   const [newVoiceNotes, setNewVoiceNotes] = useState(true);
   const [newMembers, setNewMembers] = useState<User[]>(() => generateRandomGroupMembers(4));
   const avatarFileRef = useRef<HTMLInputElement>(null);
+
+  useDeviceBackHandler(
+    showNewModal || showMyProfileModal || showFilterMenu || isEditing,
+    () => {
+      if (showNewModal) setShowNewModal(false);
+      else if (showMyProfileModal) setShowMyProfileModal(false);
+      else if (showFilterMenu) setShowFilterMenu(false);
+      else if (isEditing) setIsEditing(false);
+    },
+    BACK_PRIORITY.INBOX_SUBMODAL
+  );
 
   const myDisplayName = currentUser?.name || authUser?.displayName || DEFAULT_PROFILE_NAME;
   const myDisplayAvatar = currentUser?.avatar || authUser?.photoUrl || '';

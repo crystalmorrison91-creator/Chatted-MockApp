@@ -7,6 +7,7 @@ import { MemberManager } from './MemberManager';
 import { ImageLightboxModal, isImagePlaceholderText } from './ImageLightboxModal';
 import { ProfileTwoSideSwitcher, ChatProfileFunctionsTable } from './ChatProfileFunctionsTable';
 import { AndroidStatusBar } from './AndroidChrome';
+import { BACK_PRIORITY, useDeviceBackHandler } from '../utils/deviceBack';
 import {
   SAMPLE_GROUP_TOPICS,
   generateRandomGroupMembers,
@@ -157,6 +158,33 @@ export const TelegramConversationView: React.FC<TelegramConversationViewProps> =
   const profileWallpaperFileInputRef = useRef<HTMLInputElement>(null);
 
   const firstName = chat.name.split(' ')[0] || chat.name;
+
+  useDeviceBackHandler(
+    Boolean(
+      lightboxImage ||
+        editingMessage ||
+        showPhotoModal ||
+        showDividerModal ||
+        showProfileModal ||
+        replyingTo
+    ),
+    () => {
+      if (lightboxImage) {
+        setLightboxImage(null);
+      } else if (editingMessage) {
+        setEditingMessage(null);
+      } else if (showPhotoModal) {
+        setShowPhotoModal(false);
+      } else if (showDividerModal) {
+        setShowDividerModal(false);
+      } else if (showProfileModal) {
+        setShowProfileModal(false);
+      } else if (replyingTo) {
+        setReplyingTo(null);
+      }
+    },
+    BACK_PRIORITY.INBOX_SUBMODAL
+  );
 
   useEffect(() => {
     let interval: ReturnType<typeof setInterval> | undefined;

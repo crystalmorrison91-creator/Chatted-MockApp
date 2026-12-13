@@ -33,6 +33,7 @@ import { VoiceNoteBubble } from './VoiceNoteBubble';
 import { showToast } from '../utils/toast';
 import { ImageLightboxModal, isImagePlaceholderText } from './ImageLightboxModal';
 import { compressImageFileToDataUrl } from '../utils/randomUsers';
+import { BACK_PRIORITY, useDeviceBackHandler } from '../utils/deviceBack';
 
 interface ConversationViewProps {
   conversation: Conversation;
@@ -134,6 +135,39 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const wallpaperFileInputRef = useRef<HTMLInputElement>(null);
   const editPhotoInputRef = useRef<HTMLInputElement>(null);
+
+  useDeviceBackHandler(
+    Boolean(
+      lightboxImage ||
+        selectedMessageForEdit ||
+        selectedDividerForEdit ||
+        showPhotoModal ||
+        showDividerModal ||
+        showPlusMenu ||
+        showReactionPicker !== null ||
+        replyingTo
+    ),
+    () => {
+      if (lightboxImage) {
+        setLightboxImage(null);
+      } else if (selectedMessageForEdit) {
+        setSelectedMessageForEdit(null);
+      } else if (selectedDividerForEdit) {
+        setSelectedDividerForEdit(null);
+      } else if (showPhotoModal) {
+        setShowPhotoModal(false);
+      } else if (showDividerModal) {
+        setShowDividerModal(false);
+      } else if (showPlusMenu) {
+        setShowPlusMenu(false);
+      } else if (showReactionPicker !== null) {
+        setShowReactionPicker(null);
+      } else if (replyingTo) {
+        setReplyingTo(null);
+      }
+    },
+    BACK_PRIORITY.INBOX_SUBMODAL
+  );
 
   const handleDeviceWallpaperUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

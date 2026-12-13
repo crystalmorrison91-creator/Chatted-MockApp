@@ -20,6 +20,7 @@ import {
   Coins
 } from 'lucide-react';
 import { AppType } from '../types';
+import { BACK_PRIORITY, useDeviceBackHandler } from '../utils/deviceBack';
 
 interface HelpCenterModalProps {
   onClose: () => void;
@@ -561,6 +562,12 @@ export const HelpCenterModal: React.FC<HelpCenterModalProps> = ({
   const [selectedTopicId, setSelectedTopicId] = useState<string>(HELP_TOPICS[0].id);
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<HelpCategory>('All');
+
+  useDeviceBackHandler(
+    view !== 'home',
+    () => setView(view === 'detail' ? 'topics' : 'home'),
+    BACK_PRIORITY.MODAL_INNER
+  );
 
   const filteredTopics = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
