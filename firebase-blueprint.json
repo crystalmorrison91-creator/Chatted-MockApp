@@ -1,0 +1,501 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Public/non-PII user chat credit wallet, trial, moderation, and subscription status.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in chat",
+          "maxLength": 80
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional avatar URL or data URI",
+          "maxLength": 250000
+        },
+        "perAppProfiles": {
+          "type": "object",
+          "description": "Optional per-app profile name, photo, and handle overrides"
+        },
+        "credits": {
+          "type": "number",
+          "description": "Total available messaging credits"
+        },
+        "paidCredits": {
+          "type": "number",
+          "description": "Purchased and gifted credits"
+        },
+        "freeCreditsBalance": {
+          "type": "number",
+          "description": "Remaining daily free credits (cannot accumulate while > 0)"
+        },
+        "isPremium": {
+          "type": "boolean",
+          "description": "Whether the user has an active premium subscription"
+        },
+        "isOnTrial": {
+          "type": "boolean",
+          "description": "Whether current subscription is a free trial"
+        },
+        "trialUsed": {
+          "type": "boolean",
+          "description": "Whether free trial has been consumed"
+        },
+        "subscriptionExpiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Expiration date of VIP subscription or trial",
+          "maxLength": 64
+        },
+        "lastDailyClaimAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of last daily free credit claim",
+          "maxLength": 64
+        },
+        "isBlocked": {
+          "type": "boolean",
+          "description": "Blocked by administrator"
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Disabled by administrator"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": ["uid", "displayName", "credits", "isPremium", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII contact details for a user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner UID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email address",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global credit pricing, subscription period, free trial, daily free credit, and gating configuration controlled by admin.",
+      "type": "object",
+      "properties": {
+        "creditChatEnabled": {
+          "type": "boolean",
+          "description": "Require users to have credits in order to send chat messages"
+        },
+        "freeChatForPremium": {
+          "type": "boolean",
+          "description": "Allow premium subscribers to chat for free without spending credits"
+        },
+        "creditsPerMessage": {
+          "type": "number",
+          "description": "Credits deducted per sent message"
+        },
+        "pricePerCreditUsd": {
+          "type": "number",
+          "description": "Unit price per credit in USD"
+        },
+        "subscriptionPriceUsd": {
+          "type": "number",
+          "description": "VIP subscription upgrade price in USD"
+        },
+        "subscriptionDurationDays": {
+          "type": "number",
+          "description": "VIP subscription validity duration in days"
+        },
+        "freeTrialEnabled": {
+          "type": "boolean",
+          "description": "Whether new users can activate a free trial"
+        },
+        "freeTrialDays": {
+          "type": "number",
+          "description": "Duration of free trial in days"
+        },
+        "freeTrialCredits": {
+          "type": "number",
+          "description": "Starter credits included with free trial"
+        },
+        "dailyFreeCreditsEnabled": {
+          "type": "boolean",
+          "description": "Whether daily free credit claiming is enabled"
+        },
+        "dailyFreeCreditsAmount": {
+          "type": "number",
+          "description": "Daily free credit batch granted once free balance hits 0"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["creditChatEnabled", "freeChatForPremium", "creditsPerMessage", "pricePerCreditUsd", "updatedAt"]
+    },
+    "CreditPackage": {
+      "title": "CreditPackage",
+      "description": "Credit top-up package configured by admin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "credits": {
+          "type": "number"
+        },
+        "priceUsd": {
+          "type": "number"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "label", "credits", "priceUsd", "isActive", "updatedAt"]
+    },
+    "DepositMethod": {
+      "title": "DepositMethod",
+      "description": "Admin-configured payment/deposit method shown to users buying credits.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "accountName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "accountDetails": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "accountName", "accountDetails", "instructions", "isActive", "createdAt", "updatedAt"]
+    },
+    "DepositRequest": {
+      "title": "DepositRequest",
+      "description": "User payment deposit submission awaiting admin approval.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "methodId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "methodName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "amountUsd": {
+          "type": "number"
+        },
+        "creditsRequested": {
+          "type": "number"
+        },
+        "referenceNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "methodId", "methodName", "amountUsd", "creditsRequested", "referenceNote", "status", "createdAt", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Metadata for a user chat thread across Messenger, WhatsApp, or Telegram.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "appType": {
+          "type": "string",
+          "enum": ["messenger", "whatsapp", "telegram", "imessage", "tiktok", "whatsapp_android", "tiktok_android", "telegram_android"],
+          "maxLength": 32
+        },
+        "contactName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "lastMessage": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "appType", "contactName", "lastMessage", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a synced chat thread.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "threadId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sender": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "timeLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "threadId", "sender", "text", "timeLabel", "createdAt"]
+    },
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Cross-device synchronized chat lists, stories, personal profile preferences, and active conversation state for a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversations": {
+          "type": "array"
+        },
+        "whatsappChats": {
+          "type": "array"
+        },
+        "telegramChats": {
+          "type": "array"
+        },
+        "imessageChats": {
+          "type": "array"
+        },
+        "tiktokChats": {
+          "type": "array"
+        },
+        "whatsappAndroidChats": {
+          "type": "array"
+        },
+        "tiktokAndroidChats": {
+          "type": "array"
+        },
+        "telegramAndroidChats": {
+          "type": "array"
+        },
+        "stories": {
+          "type": "array"
+        },
+        "whatsappStories": {
+          "type": "array"
+        },
+        "telegramStories": {
+          "type": "array"
+        },
+        "whatsappAndroidStories": {
+          "type": "array"
+        },
+        "telegramAndroidStories": {
+          "type": "array"
+        },
+        "tiktokProfile": {
+          "type": "object"
+        },
+        "tiktokAndroidProfile": {
+          "type": "object"
+        },
+        "notifications": {
+          "type": "array"
+        },
+        "recommendedFriends": {
+          "type": "array"
+        },
+        "moreUsers": {
+          "type": "array"
+        },
+        "personalChatterAvatar": {
+          "type": "string",
+          "maxLength": 500000
+        },
+        "personalChatterName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "personalAppName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "perAppProfiles": {
+          "type": "object"
+        },
+        "autoCreateDivider": {
+          "type": "boolean"
+        },
+        "whatsappAutoAbbreviateDivider": {
+          "type": "boolean"
+        },
+        "activeState": {
+          "type": "object"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "conversations", "whatsappChats", "telegramChats", "stories", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User credit wallet, daily free balance, moderation flags, and premium subscription profile."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII email record for a user."
+    },
+    "/users/{userId}/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Cross-device chat history, stories, and active screen state owned by the user."
+    },
+    "/settings/global": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Admin-controlled credit pricing, subscription period, free trial, and daily free credits."
+    },
+    "/credit_packages/{packageId}": {
+      "schema": { "$ref": "#/entities/CreditPackage" },
+      "description": "Admin-defined credit purchase packages."
+    },
+    "/deposit_methods/{methodId}": {
+      "schema": { "$ref": "#/entities/DepositMethod" },
+      "description": "Admin-configured deposit methods."
+    },
+    "/deposit_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/DepositRequest" },
+      "description": "User credit deposit requests."
+    },
+    "/chat_threads/{threadId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Synced chat threads readable by thread owner and admin."
+    },
+    "/chat_threads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Individual messages under a synced chat thread."
+    }
+  }
+}

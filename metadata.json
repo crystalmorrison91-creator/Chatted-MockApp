@@ -1,0 +1,6 @@
+{
+  "name": "Messenger",
+  "description": "Interactive Messenger web clone featuring real-time chat, story viewer, audio/video call simulation, Meta AI, and full conversation threads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

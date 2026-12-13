@@ -1,0 +1,1333 @@
+{
+  "users": [
+    {
+      "uid": "admin-warav91money",
+      "email": "warav91money@gmail.com",
+      "displayName": "Admin Manager",
+      "role": "admin",
+      "credits": 99999,
+      "isPremium": true,
+      "passwordHash": "6b42c3b3e107a9e098ae54448a6714a977c05da0e87d934760fbd6b0f4c4c02eaea19f5750ed574e9474813e16e6c22ceaf3b36f9ba40fc0fab2a47f690d2449",
+      "passwordSalt": "963ff5dc0b3e63438936415becae9255",
+      "createdAt": "2026-11-12T22:39:32.189Z",
+      "paidCredits": 99999,
+      "freeCreditsBalance": 0
+    },
+    {
+      "uid": "user-crystal",
+      "email": "crystalmorrison91@gmail.com",
+      "displayName": "Crystal Morrison",
+      "photoUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80",
+      "role": "user",
+      "credits": 15,
+      "isPremium": false,
+      "passwordHash": "4518e38e98bb8ca2d96e0ffa15dd4278efaa731b7f0dd0d27b1aaae42cae5757c2509df6a532e90bd305412c73bb2705b78e58d9397925c39a414da5453cd421",
+      "passwordSalt": "5923efcda5a3c6b62a59b8494da6ea5a",
+      "createdAt": "2026-11-12T22:39:32.189Z",
+      "paidCredits": 15,
+      "freeCreditsBalance": 0
+    },
+    {
+      "uid": "usr_a3cfceef42024352",
+      "email": "verify.test.1794651461@example.com",
+      "displayName": "Verify Tester",
+      "role": "user",
+      "credits": 10,
+      "paidCredits": 10,
+      "freeCreditsBalance": 0,
+      "isPremium": false,
+      "passwordHash": "d72d955f8c04d470a591ac1609244a07ba5c9b542840451d682ce76d88a014f1e0f0a06b3c799eaa1437dfffd8e9f752f5c6410e6d9b34c6cd6fc2118d2ad842",
+      "passwordSalt": "e6d50fb4640c850113e0f00f2918f12a",
+      "createdAt": "2026-11-14T10:17:41.740Z"
+    },
+    {
+      "uid": "usr_525fa17684b47006",
+      "email": "verify.del.1794651467@example.com",
+      "displayName": "Verify Del",
+      "role": "user",
+      "credits": 10,
+      "paidCredits": 10,
+      "freeCreditsBalance": 0,
+      "isPremium": false,
+      "passwordHash": "085ee5cefb788d733069d73963c092f4bc48fac7434b733f409fedab15b8a817e600dabe351cff05450fa240fc0c33d9749c58acadd7f60fdfb5a850f74b0a7c",
+      "passwordSalt": "b39892a8ca26a15224253dcb96b5a937",
+      "createdAt": "2026-11-14T10:17:47.252Z"
+    },
+    {
+      "uid": "usr_6bddf843a91252aa",
+      "email": "smoke_test_1795343913688@example.com",
+      "displayName": "Smoke Test",
+      "photoUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop",
+      "perAppProfiles": {},
+      "role": "user",
+      "credits": 10,
+      "paidCredits": 10,
+      "freeCreditsBalance": 0,
+      "isPremium": false,
+      "passwordHash": "4531c088c3c5a98cbcfffe90f08283dc20f085f898f1d3cc48dc9bc188d72db82913f138f59d428198aa3009f85a218738c5e2f3a583ccb6f9b542c217c18434",
+      "passwordSalt": "b28a967368d006f6f084c277dd3f5a5e",
+      "createdAt": "2026-11-22T10:38:33.864Z",
+      "lastGiftNote": null
+    },
+    {
+      "uid": "usr_a0768ab49944a354",
+      "email": "smoke_test_1795343950739@example.com",
+      "displayName": "Smoke Test",
+      "photoUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop",
+      "perAppProfiles": {
+        "tiktok": {
+          "displayName": "TikTok Alias"
+        }
+      },
+      "role": "user",
+      "credits": 10,
+      "paidCredits": 10,
+      "freeCreditsBalance": 0,
+      "isPremium": false,
+      "passwordHash": "8ff0a9f59f43455b7044587aff6a11fab62e49a23b84a373821fdc1f79decaaac7aea17c5d9d3d9fb051fad9e6723eea04aafd9ec16920a4c11ad4cd703dc662",
+      "passwordSalt": "e69c5a469117357045e994433c29d8df",
+      "createdAt": "2026-11-22T10:39:10.932Z",
+      "lastGiftNote": null
+    }
+  ],
+  "sessions": {
+    "b1a8555511e3007da622b3f17ae325de5e3d56946419da25": "admin-warav91money",
+    "d0fa76f3c2b72238722064005942c2b814b144ef08c727b8": "admin-warav91money",
+    "f7ae1ee76dfe01799ada7a73dc27c35b96347e10f0cef116": "admin-warav91money",
+    "44ec58edbdbc4761bf380f82687c13835cd988315dcdb950": "admin-warav91money",
+    "443a92ab36996acdadf41f2f4070aacf3d2619d0c7a6eeda": "admin-warav91money",
+    "b70a14ac3228d4c19bf595b574a11302e92f1ef22fbcfefa": "admin-warav91money",
+    "99df8a5266d45c45811ff5bde7c3ae501cd65fc1bdae37b7": "admin-warav91money",
+    "cbe802ec2d31b34c18b1f56f38ced14ca554bdace7c5f575": "admin-warav91money",
+    "c4a23deee2615ddb2c25a9f7a4795941012e776b733ee786": "admin-warav91money",
+    "7e80532a96bd76409a706ac95bb75cc7fb03899ce9ebbaad": "admin-warav91money",
+    "22dfbf97645d4c2cd9e33e2df487130331ed7ef52603c119": "admin-warav91money",
+    "d7af6fa6f27ffc106a5f5840d3fa07d61d83d2a5ba2a557d": "admin-warav91money",
+    "e45fb63d9e216b6f68cd8f8b93996f466d052e8e10740c1d": "admin-warav91money",
+    "9cccf291fab80ab9cd90596f12cb66a00c503135421c9c58": "usr_a3cfceef42024352",
+    "9197dbce7ff75ba8a6493e7dffc323670a6e4b6bc51949b2": "usr_525fa17684b47006",
+    "c1bbb9404a99440625104bc26eff85832b0a30cc1661a367": "admin-warav91money"
+  },
+  "settings": {
+    "creditChatEnabled": true,
+    "freeChatForPremium": true,
+    "creditsPerMessage": 1,
+    "pricePerCreditUsd": 0.1,
+    "subscriptionPriceUsd": 15,
+    "subscriptionDurationDays": 30,
+    "freeTrialEnabled": true,
+    "freeTrialDays": 3,
+    "freeTrialCredits": 10,
+    "dailyFreeCreditsEnabled": true,
+    "dailyFreeCreditsAmount": 8,
+    "defaultAppName": "Social Messenger",
+    "watermarkEnabled": false,
+    "watermarkText": "Preview Watermark",
+    "watermarkScope": "both",
+    "defaultLiveStreamVideoUrl": "",
+    "subscriptionPaymentLink": "",
+    "subscriptionFeatures": {
+      "freeChat": true,
+      "aiChatHistory": true,
+      "bulkScreenshots": true,
+      "liveStreamHost": true,
+      "groupDiscussions": true,
+      "voiceNotes": true,
+      "customBranding": true
+    },
+    "packages": [
+      {
+        "id": "pack-starter",
+        "label": "Starter Pack (50 Credits)",
+        "credits": 50,
+        "priceUsd": 5,
+        "includesPremium": false,
+        "isActive": true
+      },
+      {
+        "id": "pack-pro",
+        "label": "Value Pack (150 Credits)",
+        "credits": 150,
+        "priceUsd": 12,
+        "includesPremium": false,
+        "isActive": true
+      },
+      {
+        "id": "pack-premium",
+        "label": "VIP Premium Pass + 300 Credits",
+        "credits": 300,
+        "priceUsd": 25,
+        "includesPremium": true,
+        "isActive": true
+      }
+    ]
+  },
+  "depositMethods": [
+    {
+      "id": "method-usdt",
+      "name": "USDT (TRC20)",
+      "accountName": "Messenger Credit Treasury",
+      "accountDetails": "TY8x9kLmPqR3vZ2wN7bH4cJ6dF1eA9mK2p",
+      "instructions": "Send exact USD amount via TRC20 network and paste transaction ID below.",
+      "isActive": true,
+      "createdAt": "2026-11-12T22:39:32.189Z"
+    },
+    {
+      "id": "method-bank",
+      "name": "Bank Wire / Instant Transfer",
+      "accountName": "Global Chat Services Ltd",
+      "accountDetails": "Acct: 4820193847 · Routing: 021000021",
+      "instructions": "Include your account email in payment reference and submit receipt code.",
+      "isActive": true,
+      "createdAt": "2026-11-12T22:39:32.189Z"
+    }
+  ],
+  "depositRequests": [],
+  "chats": [
+    {
+      "threadId": "admin-warav91money_whatsapp_wa-grp-admin-",
+      "ownerUid": "admin-warav91money",
+      "ownerEmail": "warav91money@gmail.com",
+      "ownerName": "Admin Manager",
+      "appType": "whatsapp",
+      "chatId": "wa-grp-admin-",
+      "contactName": "Active Lounge Group",
+      "lastMessage": "Yo what's up! Good timing, I was literally just looking at the ETH charts trying to figure out if this bounce is real or just a fakeout.",
+      "updatedAt": "2026-11-14T04:25:49.512Z",
+      "messages": [
+        {
+          "id": "wa-1794630318860",
+          "sender": "me",
+          "text": "Hello",
+          "time": "23:25",
+          "timestamp": 1794630349512
+        },
+        {
+          "id": "wa-grp-1794630348110-0-3x5",
+          "sender": "other",
+          "text": "Hey! Just in time, BTC is finally showing some green candles today 👀",
+          "time": "23:25",
+          "timestamp": 1794630349512
+        },
+        {
+          "id": "wa-grp-1794630349359-1-imi",
+          "sender": "other",
+          "text": "Yo what's up! Good timing, I was literally just looking at the ETH charts trying to figure out if this bounce is real or just a fakeout.",
+          "time": "23:25",
+          "timestamp": 1794630349512
+        }
+      ]
+    },
+    {
+      "threadId": "admin-warav91money_whatsapp_wa-chat-1794526195498",
+      "ownerUid": "admin-warav91money",
+      "ownerEmail": "warav91money@gmail.com",
+      "ownerName": "Admin Manager",
+      "appType": "whatsapp",
+      "chatId": "wa-chat-1794526195498",
+      "contactName": "Yemmi",
+      "lastMessage": "I got if",
+      "updatedAt": "2026-11-12T23:32:21.696Z",
+      "messages": [
+        {
+          "id": "wa-1794526203197",
+          "sender": "me",
+          "text": "Hi",
+          "time": "18:30",
+          "timestamp": 1794526341696
+        },
+        {
+          "id": "wa-1794526229914",
+          "sender": "me",
+          "text": "How are you",
+          "time": "18:30",
+          "timestamp": 1794526341696
+        },
+        {
+          "id": "wa-1794526253416",
+          "sender": "me",
+          "text": "Hi",
+          "time": "18:30",
+          "timestamp": 1794526341696
+        },
+        {
+          "id": "wa-auto-1794526255425",
+          "sender": "other",
+          "text": "Hello! Hope your day is going well. Glad we connected!",
+          "time": "18:30",
+          "timestamp": 1794526341696
+        },
+        {
+          "id": "wa-1794526282699",
+          "sender": "me",
+          "text": "It's I y I ur account manager let me know when you get the profit and also send me a screenshot",
+          "time": "18:31",
+          "timestamp": 1794526341696
+        },
+        {
+          "id": "wa-auto-1794526284701",
+          "sender": "other",
+          "text": "Sounds like a great time. Let's catch up then!",
+          "time": "18:31",
+          "timestamp": 1794526341696
+        },
+        {
+          "id": "wa-1794526341591",
+          "sender": "other",
+          "text": "I got if",
+          "time": "18:32",
+          "timestamp": 1794526341696
+        }
+      ]
+    },
+    {
+      "threadId": "admin-warav91money_messenger_paska",
+      "ownerUid": "admin-warav91money",
+      "ownerEmail": "warav91money@gmail.com",
+      "ownerName": "Admin Manager",
+      "appType": "messenger",
+      "chatId": "paska",
+      "contactName": "Paska",
+      "lastMessage": "Oh",
+      "updatedAt": "2026-11-14T04:04:43.371Z",
+      "messages": [
+        {
+          "id": "1",
+          "sender": "paska",
+          "text": "dimanarumahmu",
+          "time": "10 SEP 2018 AT 7:41 AM",
+          "timestamp": 1536561660000
+        },
+        {
+          "id": "2",
+          "sender": "me",
+          "text": "Jln nanggar suasa ujung",
+          "time": "10 OCT 2018 AT 9:47 AM",
+          "timestamp": 1539157620000
+        },
+        {
+          "id": "3",
+          "sender": "paska",
+          "text": "Oh",
+          "time": "10 OCT 2018 AT 7:47 PM",
+          "timestamp": 1539193620000
+        }
+      ]
+    },
+    {
+      "threadId": "admin-warav91money_whatsapp_facebook-nelly",
+      "ownerUid": "admin-warav91money",
+      "ownerEmail": "warav91money@gmail.com",
+      "ownerName": "Admin Manager",
+      "appType": "whatsapp",
+      "chatId": "facebook-nelly",
+      "contactName": "Facebook",
+      "lastMessage": "Thank you for contacting Nelly Quote And Travel! Please let us know how we can help you with your booking today.",
+      "updatedAt": "2026-11-14T04:04:43.404Z",
+      "messages": [
+        {
+          "id": "fb-2",
+          "sender": "me",
+          "text": "Thank you for contacting Nelly Quote And Travel! Please let us know how we can help you with your booking today.",
+          "time": "11:15 AM",
+          "timestamp": 1794629083404
+        }
+      ]
+    },
+    {
+      "threadId": "admin-warav91money_messenger_priscilia",
+      "ownerUid": "admin-warav91money",
+      "ownerEmail": "warav91money@gmail.com",
+      "ownerName": "Admin Manager",
+      "appType": "messenger",
+      "chatId": "priscilia",
+      "contactName": "Priscilia Hulu",
+      "lastMessage": "👋 Say hello to your new Facebook friend, Priscilia!",
+      "updatedAt": "2026-11-14T04:04:43.406Z",
+      "messages": [
+        {
+          "id": "301",
+          "sender": "system",
+          "text": "👋 Say hello to your new Facebook friend, Priscilia!",
+          "time": "Jun 29, 2019 AT 11:20 AM",
+          "timestamp": 1794629083406
+        }
+      ]
+    },
+    {
+      "threadId": "admin-warav91money_whatsapp_wa-business",
+      "ownerUid": "admin-warav91money",
+      "ownerEmail": "warav91money@gmail.com",
+      "ownerName": "Admin Manager",
+      "appType": "whatsapp",
+      "chatId": "wa-business",
+      "contactName": "WhatsApp Business",
+      "lastMessage": "Welcome to WhatsApp Business! Turn more conversations into customers with Meta One 📈 Meta Business Agent responds automatically to common questions.",
+      "updatedAt": "2026-11-14T04:04:43.408Z",
+      "messages": [
+        {
+          "id": "wb-1",
+          "sender": "other",
+          "text": "Welcome to WhatsApp Business! Turn more conversations into customers with Meta One 📈 Meta Business Agent responds automatically to common questions.",
+          "time": "10:00 AM",
+          "timestamp": 1794629083408
+        }
+      ]
+    },
+    {
+      "threadId": "admin-warav91money_telegram_saved",
+      "ownerUid": "admin-warav91money",
+      "ownerEmail": "warav91money@gmail.com",
+      "ownerName": "Admin Manager",
+      "appType": "telegram",
+      "chatId": "saved",
+      "contactName": "Saved Messages",
+      "lastMessage": "https://t.me/+DACn-AGtSTs2YTdh",
+      "updatedAt": "2026-11-14T04:04:43.414Z",
+      "messages": [
+        {
+          "id": "saved-1",
+          "sender": "me",
+          "text": "https://t.me/+DACn-AGtSTs2YTdh",
+          "time": "05/20",
+          "timestamp": 1794629083414
+        }
+      ]
+    },
+    {
+      "threadId": "admin-warav91money_messenger_rberto",
+      "ownerUid": "admin-warav91money",
+      "ownerEmail": "warav91money@gmail.com",
+      "ownerName": "Admin Manager",
+      "appType": "messenger",
+      "chatId": "rberto",
+      "contactName": "Řbeřţò ŤmpůBoln",
+      "lastMessage": "Nanti malam mau nongkrong?",
+      "updatedAt": "2026-11-14T04:04:43.411Z",
+      "messages": [
+        {
+          "id": "201",
+          "sender": "rberto",
+          "text": "Bro, lagi sibuk kah?",
+          "time": "Jul 4, 2019 AT 2:10 PM",
+          "timestamp": 1794629083411
+        },
+        {
+          "id": "202",
+          "sender": "rberto",
+          "text": "Ada info materi kuliah kemarin gak?",
+          "time": "Jul 4, 2019 AT 2:12 PM",
+          "timestamp": 1794629083411
+        },
+        {
+          "id": "203",
+          "sender": "rberto",
+          "text": "Nanti malam mau nongkrong?",
+          "time": "Jul 4, 2019 AT 2:15 PM",
+          "timestamp": 1794629083411
+        }
+      ]
+    },
+    {
+      "threadId": "admin-warav91money_messenger_smp-tri-sakti",
+      "ownerUid": "admin-warav91money",
+      "ownerEmail": "warav91money@gmail.com",
+      "ownerName": "Admin Manager",
+      "appType": "messenger",
+      "chatId": "smp-tri-sakti",
+      "contactName": "SMP TRI SAKTI IS THE BEST",
+      "lastMessage": "Aidil: 👍",
+      "updatedAt": "2026-11-14T04:04:43.393Z",
+      "messages": [
+        {
+          "id": "101",
+          "sender": "budi",
+          "text": "Halo kawan-kawan semua, ada rencana reuni kecil minggu depan?",
+          "time": "Aug 2, 2019 AT 3:15 PM",
+          "timestamp": 1794629083393
+        },
+        {
+          "id": "102",
+          "sender": "me",
+          "text": "Boleh juga tuh! Kumpul di cafe dekat sekolah aja ya.",
+          "time": "Aug 2, 2019 AT 4:20 PM",
+          "timestamp": 1794629083393
+        },
+        {
+          "id": "103",
+          "sender": "aidil",
+          "text": "Aidil: 👍",
+          "time": "Aug 3, 2019 AT 10:14 AM",
+          "timestamp": 1794629083393
+        }
+      ]
+    },
+    {
+      "threadId": "admin-warav91money_messenger_ojak",
+      "ownerUid": "admin-warav91money",
+      "ownerEmail": "warav91money@gmail.com",
+      "ownerName": "Admin Manager",
+      "appType": "messenger",
+      "chatId": "ojak",
+      "contactName": "Ojak Citorus",
+      "lastMessage": "👋 You're now connected on Messenger with Ojak.",
+      "updatedAt": "2026-11-14T04:04:43.409Z",
+      "messages": [
+        {
+          "id": "501",
+          "sender": "system",
+          "text": "👋 You're now connected on Messenger with Ojak.",
+          "time": "Nov 18, 2018 AT 4:45 PM",
+          "timestamp": 1794629083409
+        }
+      ]
+    },
+    {
+      "threadId": "admin-warav91money_whatsapp_alvin",
+      "ownerUid": "admin-warav91money",
+      "ownerEmail": "warav91money@gmail.com",
+      "ownerName": "Admin Manager",
+      "appType": "whatsapp",
+      "chatId": "alvin",
+      "contactName": "Alvin Gladston Fernandez Tan",
+      "lastMessage": "??",
+      "updatedAt": "2026-11-14T04:04:43.395Z",
+      "messages": [
+        {
+          "id": "alvin-1",
+          "sender": "me",
+          "text": "Yes you can continue the trade after sorting this out",
+          "time": "5:46 PM",
+          "timestamp": 1794525887393
+        },
+        {
+          "id": "alvin-2",
+          "sender": "other",
+          "text": "Can you send me a message from the other number",
+          "time": "5:46 PM",
+          "timestamp": 1794525887393
+        },
+        {
+          "id": "alvin-3",
+          "sender": "other",
+          "text": "Hello",
+          "time": "5:52 PM",
+          "timestamp": 1794525887393
+        },
+        {
+          "id": "alvin-4",
+          "sender": "other",
+          "text": "I will give you the login details.",
+          "time": "5:53 PM",
+          "timestamp": 1794525887393
+        },
+        {
+          "id": "alvin-5",
+          "sender": "other",
+          "text": "You can work on it and please give me my deposit back",
+          "time": "5:53 PM",
+          "timestamp": 1794525887393
+        },
+        {
+          "id": "alvin-6",
+          "sender": "me",
+          "text": "I just sent you a message",
+          "time": "5:56 PM",
+          "timestamp": 1794525887393
+        },
+        {
+          "id": "alvin-7",
+          "sender": "other",
+          "text": "This message was deleted.",
+          "time": "5:56 PM",
+          "timestamp": 1794525887393
+        },
+        {
+          "id": "alvin-8",
+          "sender": "other",
+          "text": "Are you sure will I be able to withdraw all the money after I sort it.",
+          "time": "5:57 PM",
+          "timestamp": 1794525887393
+        },
+        {
+          "id": "alvin-9",
+          "sender": "me",
+          "text": "Hello",
+          "time": "6:35 PM",
+          "timestamp": 1794525887393
+        },
+        {
+          "id": "alvin-10",
+          "sender": "me",
+          "text": "??",
+          "time": "7:02 AM",
+          "timestamp": 1794525887393
+        },
+        {
+          "id": "msg_1794526177629_ac79c5",
+          "sender": "me",
+          "text": "Hello",
+          "time": "18:29",
+          "timestamp": 1794526177629,
+          "creditsUsed": 0
+        }
+      ]
+    },
+    {
+      "threadId": "admin-warav91money_telegram_telegram",
+      "ownerUid": "admin-warav91money",
+      "ownerEmail": "warav91money@gmail.com",
+      "ownerName": "Admin Manager",
+      "appType": "telegram",
+      "chatId": "telegram",
+      "contactName": "Telegram",
+      "lastMessage": "Device: Apple iPhone 15 Pro Max\nLocation: London, UK\nIP: 194.26.29.112",
+      "updatedAt": "2026-11-14T04:04:43.412Z",
+      "messages": [
+        {
+          "id": "tg-sys-1",
+          "sender": "other",
+          "text": "New login. Dear Profit Management, we detected a login into your account from a new device on 10/11/2026 at 04:15 UTC.",
+          "time": "06/14",
+          "timestamp": 1794629083412
+        },
+        {
+          "id": "tg-sys-2",
+          "sender": "other",
+          "text": "Device: Apple iPhone 15 Pro Max\nLocation: London, UK\nIP: 194.26.29.112",
+          "time": "06/14",
+          "timestamp": 1794629083412
+        }
+      ]
+    },
+    {
+      "threadId": "admin-warav91money_telegram_archived",
+      "ownerUid": "admin-warav91money",
+      "ownerEmail": "warav91money@gmail.com",
+      "ownerName": "Admin Manager",
+      "appType": "telegram",
+      "chatId": "archived",
+      "contactName": "Archived Chats",
+      "lastMessage": "OTP group session and community messages archived.",
+      "updatedAt": "2026-11-14T04:04:43.401Z",
+      "messages": [
+        {
+          "id": "arch-1",
+          "sender": "other",
+          "text": "OTP group session and community messages archived.",
+          "time": "Yesterday",
+          "timestamp": 1794629083401
+        }
+      ]
+    },
+    {
+      "threadId": "admin-warav91money_messenger_grace",
+      "ownerUid": "admin-warav91money",
+      "ownerEmail": "warav91money@gmail.com",
+      "ownerName": "Admin Manager",
+      "appType": "messenger",
+      "chatId": "grace",
+      "contactName": "Grace Siahaan",
+      "lastMessage": "Kita kumpul di lobi utama",
+      "updatedAt": "2026-11-14T04:04:43.398Z",
+      "messages": [
+        {
+          "id": "401",
+          "sender": "grace",
+          "text": "Halo! Besok jangan lupa ya jam 9",
+          "time": "Nov 29, 2018 AT 6:30 PM",
+          "timestamp": 1794629083398
+        },
+        {
+          "id": "402",
+          "sender": "grace",
+          "text": "Kita kumpul di lobi utama",
+          "time": "Nov 29, 2018 AT 6:32 PM",
+          "timestamp": 1794629083398
+        }
+      ]
+    },
+    {
+      "threadId": "admin-warav91money_telegram_zara",
+      "ownerUid": "admin-warav91money",
+      "ownerEmail": "warav91money@gmail.com",
+      "ownerName": "Admin Manager",
+      "appType": "telegram",
+      "chatId": "zara",
+      "contactName": "Zara",
+      "lastMessage": "Hi",
+      "updatedAt": "2026-11-14T04:04:43.415Z",
+      "messages": [
+        {
+          "id": "zara-msg-1",
+          "sender": "other",
+          "text": "Join fast sir public session start now please join me",
+          "time": "7:39 AM",
+          "timestamp": 1794629083415
+        },
+        {
+          "id": "zara-msg-2",
+          "sender": "other",
+          "text": "Please reply me",
+          "time": "7:39 AM",
+          "timestamp": 1794629083415
+        },
+        {
+          "id": "zara-msg-3",
+          "sender": "me",
+          "text": "Hi",
+          "time": "4:17 AM",
+          "timestamp": 1794629083415
+        }
+      ]
+    },
+    {
+      "threadId": "admin-warav91money_whatsapp_facebook-system",
+      "ownerUid": "admin-warav91money",
+      "ownerEmail": "warav91money@gmail.com",
+      "ownerName": "Admin Manager",
+      "appType": "whatsapp",
+      "chatId": "facebook-system",
+      "contactName": "Facebook",
+      "lastMessage": "Disappearing messages are not supported in this chat. Your messages will not disappear.",
+      "updatedAt": "2026-11-14T04:04:43.405Z",
+      "messages": [
+        {
+          "id": "fb-1",
+          "sender": "other",
+          "text": "Disappearing messages are not supported in this chat. Your messages will not disappear.",
+          "time": "3:15 PM",
+          "timestamp": 1794629083405
+        }
+      ]
+    }
+  ],
+  "workspaces": {
+    "admin-warav91money": {
+      "conversations": [
+        {
+          "id": "conv-welcome-0-1794629356686-xaffw",
+          "participant": {
+            "id": "welcome-0-1794629356686-xaffw",
+            "name": "Mina Khoury",
+            "handle": "@mina.khoury",
+            "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop",
+            "isOnline": false,
+            "lastSeen": "Active 18m ago",
+            "isFacebookFriend": false,
+            "mutualFriends": 15,
+            "location": "Accra, Ghana",
+            "autoReply": {
+              "enabled": true,
+              "mode": "friend",
+              "delayMs": 1400
+            }
+          },
+          "title": "Mina Khoury",
+          "lastMessage": "Hey Admin! Tap to start chatting.",
+          "lastMessageTime": "Just now",
+          "unreadCount": 0,
+          "messages": [
+            {
+              "id": "welcome-1794629356686",
+              "text": "Hey Admin! Glad to connect here.",
+              "sender": "welcome-0-1794629356686-xaffw",
+              "time": "23:09"
+            }
+          ],
+          "unread": false
+        },
+        {
+          "id": "group-admin-",
+          "participant": {
+            "id": "group-admin-",
+            "name": "Weekend Hangout Group",
+            "handle": "@weekend.hangout",
+            "avatar": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&auto=format&fit=crop&q=80",
+            "isOnline": true,
+            "lastSeen": "5 active members"
+          },
+          "isGroup": true,
+          "groupActive": true,
+          "groupTopic": "Weekend travel plans & local food spots",
+          "voiceNotesEnabled": true,
+          "groupMembers": [
+            {
+              "id": "member-0-1794629356686-jx7fb",
+              "name": "Leila Lindqvist",
+              "handle": "@leila.lindqvist",
+              "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop",
+              "isOnline": false,
+              "lastSeen": "Active 18m ago",
+              "isFacebookFriend": false,
+              "mutualFriends": 23,
+              "location": "Dubai, UAE",
+              "autoReply": {
+                "enabled": true,
+                "mode": "friend",
+                "delayMs": 1400
+              }
+            },
+            {
+              "id": "member-1-1794629356686-lz68a",
+              "name": "Hannah Kapoor",
+              "handle": "@hannah.kapoor",
+              "avatar": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&h=200&fit=crop",
+              "isOnline": true,
+              "lastSeen": "Active now",
+              "isFacebookFriend": false,
+              "mutualFriends": 33,
+              "location": "Amsterdam, NL",
+              "autoReply": {
+                "enabled": true,
+                "mode": "friend",
+                "delayMs": 1400
+              }
+            },
+            {
+              "id": "member-2-1794629356686-buq7z",
+              "name": "Malik Grant",
+              "handle": "@malik.grant",
+              "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop",
+              "isOnline": true,
+              "lastSeen": "Active now",
+              "isFacebookFriend": false,
+              "mutualFriends": 28,
+              "location": "Cape Town, ZA",
+              "autoReply": {
+                "enabled": true,
+                "mode": "friend",
+                "delayMs": 1400
+              }
+            },
+            {
+              "id": "member-3-1794629356686-fti90",
+              "name": "Sienna Bennett",
+              "handle": "@sienna.bennett",
+              "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop",
+              "isOnline": true,
+              "lastSeen": "Active now",
+              "isFacebookFriend": false,
+              "mutualFriends": 21,
+              "location": "Accra, Ghana",
+              "autoReply": {
+                "enabled": true,
+                "mode": "friend",
+                "delayMs": 1400
+              }
+            }
+          ],
+          "title": "Weekend Hangout Group",
+          "lastMessage": "Topic: Weekend travel plans & local food spots",
+          "lastMessageTime": "Just now",
+          "unreadCount": 0,
+          "messages": [
+            {
+              "id": "grp-div-1794629356686",
+              "text": "",
+              "dateDivider": "TODAY",
+              "sender": "system",
+              "time": ""
+            },
+            {
+              "id": "grp-msg-1794629356686",
+              "text": "Hey everyone! What are we thinking for Weekend travel plans & local food spots?",
+              "sender": "member-0-1794629356686-jx7fb",
+              "senderName": "Leila Lindqvist",
+              "senderAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop",
+              "time": "23:09"
+            }
+          ],
+          "unread": false
+        }
+      ],
+      "whatsappChats": [
+        {
+          "id": "wa-business",
+          "name": "WhatsApp Business",
+          "avatarType": "whatsapp",
+          "lastMessage": "Start your own direct or group chats cleanly on your private account.",
+          "date": "Today",
+          "messages": [
+            {
+              "id": "wb-1794629356686",
+              "text": "Welcome Admin Manager! Your chats here are private to your account.",
+              "sender": "other",
+              "time": "23:09"
+            }
+          ]
+        },
+        {
+          "id": "wa-grp-admin-",
+          "name": "Active Lounge Group",
+          "avatarType": "user",
+          "avatarUrl": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&auto=format&fit=crop&q=80",
+          "isGroup": true,
+          "groupActive": true,
+          "groupTopic": "Crypto, trading & market updates",
+          "voiceNotesEnabled": true,
+          "groupMembers": [
+            {
+              "id": "member-0-1794629356686-ovyy5",
+              "name": "Nadia Rojas",
+              "handle": "@nadia.rojas",
+              "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&h=200&fit=crop",
+              "isOnline": true,
+              "lastSeen": "Active now",
+              "isFacebookFriend": false,
+              "mutualFriends": 9,
+              "location": "London, UK",
+              "autoReply": {
+                "enabled": true,
+                "mode": "friend",
+                "delayMs": 1400
+              }
+            },
+            {
+              "id": "member-1-1794629356686-m2lju",
+              "name": "Sienna Bello",
+              "handle": "@sienna.bello",
+              "avatar": "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop",
+              "isOnline": true,
+              "lastSeen": "Active now",
+              "isFacebookFriend": false,
+              "mutualFriends": 28,
+              "location": "Singapore",
+              "autoReply": {
+                "enabled": true,
+                "mode": "friend",
+                "delayMs": 1400
+              }
+            },
+            {
+              "id": "member-2-1794629356686-6af0r",
+              "name": "Zane Silva",
+              "handle": "@zane.silva",
+              "avatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=200&h=200&fit=crop",
+              "isOnline": true,
+              "lastSeen": "Active now",
+              "isFacebookFriend": false,
+              "mutualFriends": 14,
+              "location": "Tokyo, Japan",
+              "autoReply": {
+                "enabled": true,
+                "mode": "friend",
+                "delayMs": 1400
+              }
+            },
+            {
+              "id": "member-3-1794629356686-srmf5",
+              "name": "Freya Kim",
+              "handle": "@freya.kim",
+              "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop",
+              "isOnline": true,
+              "lastSeen": "Active now",
+              "isFacebookFriend": false,
+              "mutualFriends": 21,
+              "location": "Madrid, Spain",
+              "autoReply": {
+                "enabled": true,
+                "mode": "friend",
+                "delayMs": 1400
+              }
+            }
+          ],
+          "subtitle": "4 members · Active group",
+          "lastMessage": "Zane: 🎤 Voice note",
+          "date": "Just now",
+          "messages": [
+            {
+              "id": "wa-grp-div-1794629356686",
+              "dateDivider": "TODAY",
+              "sender": "system",
+              "text": "",
+              "time": ""
+            },
+            {
+              "id": "wa-1794630318860",
+              "sender": "me",
+              "text": "Hello",
+              "time": "23:25",
+              "status": "read"
+            },
+            {
+              "id": "wa-grp-1794630348110-0-3x5",
+              "sender": "other",
+              "senderName": "Sienna Bello",
+              "senderAvatar": "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop",
+              "text": "Hey! Just in time, BTC is finally showing some green candles today 👀",
+              "time": "23:25",
+              "status": "read"
+            },
+            {
+              "id": "wa-grp-1794630349359-1-imi",
+              "sender": "other",
+              "senderName": "Zane Silva",
+              "senderAvatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=200&h=200&fit=crop",
+              "text": "Yo what's up! Good timing, I was literally just looking at the ETH charts trying to figure out if this bounce is real or just a fakeout.",
+              "attachment": {
+                "type": "audio",
+                "url": "voice-note",
+                "duration": "0:06"
+              },
+              "time": "23:25",
+              "status": "read"
+            }
+          ],
+          "avatarColor": "#d1f4cc",
+          "isOnline": true,
+          "defaultDeliveryStatus": "read",
+          "autoReply": {
+            "enabled": true,
+            "mode": "cooperation",
+            "delayMs": 1800,
+            "customReply": ""
+          },
+          "lastMessageStatus": "read"
+        }
+      ],
+      "telegramChats": [
+        {
+          "id": "saved",
+          "name": "Saved Messages",
+          "avatarType": "saved",
+          "avatarBg": "#2aabee",
+          "lastMessage": "Your private saved notes and media",
+          "date": "Today",
+          "messages": [
+            {
+              "id": "saved-1794629356686",
+              "sender": "me",
+              "text": "Private workspace ready for Admin Manager",
+              "time": "23:09",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "id": "tg-grp-admin-",
+          "name": "Community Topic Chat",
+          "avatarType": "user",
+          "avatarUrl": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&auto=format&fit=crop&q=80",
+          "avatarBg": "#2aabee",
+          "isGroup": true,
+          "groupActive": true,
+          "groupTopic": "Movie night & music recommendations",
+          "voiceNotesEnabled": true,
+          "groupMembers": [
+            {
+              "id": "member-0-1794629356686-037w3",
+              "name": "Amina Petrova",
+              "handle": "@amina.petrova",
+              "avatar": "https://images.unsplash.com/photo-1552058544-f2b08422138a?w=200&h=200&fit=crop",
+              "isOnline": true,
+              "lastSeen": "Active now",
+              "isFacebookFriend": false,
+              "mutualFriends": 11,
+              "location": "Amsterdam, NL",
+              "autoReply": {
+                "enabled": true,
+                "mode": "friend",
+                "delayMs": 1400
+              }
+            },
+            {
+              "id": "member-1-1794629356686-48cai",
+              "name": "Liam Morales",
+              "handle": "@liam.morales",
+              "avatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=200&h=200&fit=crop",
+              "isOnline": true,
+              "lastSeen": "Active now",
+              "isFacebookFriend": false,
+              "mutualFriends": 24,
+              "location": "Seoul, South Korea",
+              "autoReply": {
+                "enabled": true,
+                "mode": "friend",
+                "delayMs": 1400
+              }
+            },
+            {
+              "id": "member-2-1794629356686-w75o9",
+              "name": "Noah Brooks",
+              "handle": "@noah.brooks",
+              "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop",
+              "isOnline": true,
+              "lastSeen": "Active now",
+              "isFacebookFriend": false,
+              "mutualFriends": 20,
+              "location": "Chicago, IL",
+              "autoReply": {
+                "enabled": true,
+                "mode": "friend",
+                "delayMs": 1400
+              }
+            },
+            {
+              "id": "member-3-1794629356686-5a8lc",
+              "name": "Freya Sato",
+              "handle": "@freya.sato",
+              "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop",
+              "isOnline": true,
+              "lastSeen": "Active now",
+              "isFacebookFriend": false,
+              "mutualFriends": 31,
+              "location": "Melbourne, Australia",
+              "autoReply": {
+                "enabled": true,
+                "mode": "friend",
+                "delayMs": 1400
+              }
+            }
+          ],
+          "subtitle": "4 members · active group",
+          "lastMessage": "Discussing: Movie night & music recommendations",
+          "date": "Today",
+          "messages": [
+            {
+              "id": "tg-grp-div-1794629356686",
+              "dateDivider": "Today",
+              "sender": "system",
+              "text": "",
+              "time": ""
+            }
+          ]
+        }
+      ],
+      "stories": [],
+      "notifications": [],
+      "recommendedFriends": [
+        {
+          "id": "rec-0-1794630840742-3a1ri",
+          "name": "Tessa Petrova",
+          "handle": "@tessa.petrova",
+          "avatar": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&h=200&fit=crop",
+          "isOnline": true,
+          "lastSeen": "Active now",
+          "isFacebookFriend": false,
+          "mutualFriends": 9,
+          "location": "Madrid, Spain",
+          "autoReply": {
+            "enabled": true,
+            "mode": "friend",
+            "delayMs": 1400
+          }
+        },
+        {
+          "id": "rec-0-1794630804736-staf3",
+          "name": "Zuri Sterling",
+          "handle": "@zuri.sterling",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop",
+          "isOnline": false,
+          "lastSeen": "Active 29m ago",
+          "isFacebookFriend": false,
+          "mutualFriends": 4,
+          "location": "Amsterdam, NL",
+          "autoReply": {
+            "enabled": true,
+            "mode": "friend",
+            "delayMs": 1400
+          }
+        },
+        {
+          "id": "rec-0-1794630768727-ch9wp",
+          "name": "Nadia Griffin",
+          "handle": "@nadia.griffin",
+          "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop",
+          "isOnline": true,
+          "lastSeen": "Active now",
+          "isFacebookFriend": false,
+          "mutualFriends": 14,
+          "location": "Tokyo, Japan",
+          "autoReply": {
+            "enabled": true,
+            "mode": "friend",
+            "delayMs": 1400
+          }
+        },
+        {
+          "id": "rec-0-1794630732729-fxo1h",
+          "name": "Darius Griffin",
+          "handle": "@darius.griffin",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop",
+          "isOnline": true,
+          "lastSeen": "Active now",
+          "isFacebookFriend": false,
+          "mutualFriends": 11,
+          "location": "Madrid, Spain",
+          "autoReply": {
+            "enabled": true,
+            "mode": "friend",
+            "delayMs": 1400
+          }
+        }
+      ],
+      "moreUsers": [
+        {
+          "id": "more-0-1794630840742-gvej8",
+          "name": "Darius Tanaka",
+          "handle": "@darius.tanaka",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop",
+          "isOnline": true,
+          "lastSeen": "Active now",
+          "isFacebookFriend": false,
+          "mutualFriends": 34,
+          "location": "Singapore",
+          "autoReply": {
+            "enabled": true,
+            "mode": "friend",
+            "delayMs": 1400
+          }
+        },
+        {
+          "id": "more-0-1794630804736-p4ehz",
+          "name": "Freya Mensah",
+          "handle": "@freya.mensah",
+          "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop",
+          "isOnline": true,
+          "lastSeen": "Active now",
+          "isFacebookFriend": false,
+          "mutualFriends": 23,
+          "location": "Lagos, Nigeria",
+          "autoReply": {
+            "enabled": true,
+            "mode": "friend",
+            "delayMs": 1400
+          }
+        },
+        {
+          "id": "more-0-1794630768727-t9ri2",
+          "name": "Amara Park",
+          "handle": "@amara.park",
+          "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop",
+          "isOnline": true,
+          "lastSeen": "Active now",
+          "isFacebookFriend": false,
+          "mutualFriends": 16,
+          "location": "Berlin, Germany",
+          "autoReply": {
+            "enabled": true,
+            "mode": "friend",
+            "delayMs": 1400
+          }
+        },
+        {
+          "id": "more-0-1794630732729-fjq9c",
+          "name": "Priya Griffin",
+          "handle": "@priya.griffin",
+          "avatar": "https://images.unsplash.com/photo-1552058544-f2b08422138a?w=200&h=200&fit=crop",
+          "isOnline": false,
+          "lastSeen": "Active 32m ago",
+          "isFacebookFriend": false,
+          "mutualFriends": 2,
+          "location": "Singapore",
+          "autoReply": {
+            "enabled": true,
+            "mode": "friend",
+            "delayMs": 1400
+          }
+        },
+        {
+          "id": "more-0-1794630697447-3mujy",
+          "name": "Nadia Benson",
+          "handle": "@nadia.benson",
+          "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop",
+          "isOnline": true,
+          "lastSeen": "Active now",
+          "isFacebookFriend": false,
+          "mutualFriends": 19,
+          "location": "Tokyo, Japan",
+          "autoReply": {
+            "enabled": true,
+            "mode": "friend",
+            "delayMs": 1400
+          }
+        },
+        {
+          "id": "more-0-1794630662445-ajx44",
+          "name": "Priya Lindqvist",
+          "handle": "@priya.lindqvist",
+          "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop",
+          "isOnline": true,
+          "lastSeen": "Active now",
+          "isFacebookFriend": false,
+          "mutualFriends": 20,
+          "location": "Berlin, Germany",
+          "autoReply": {
+            "enabled": true,
+            "mode": "friend",
+            "delayMs": 1400
+          }
+        }
+      ],
+      "personalChatterAvatar": "",
+      "personalChatterName": "",
+      "updatedAt": "2026-11-14T04:34:01.660Z"
+    },
+    "usr_a3cfceef42024352": {
+      "conversations": [],
+      "whatsappChats": [],
+      "telegramChats": [],
+      "stories": [],
+      "notifications": [],
+      "recommendedFriends": [],
+      "moreUsers": [],
+      "activeState": {
+        "currentApp": "whatsapp",
+        "whatsappScreen": "conversation",
+        "selectedWhatsAppChatId": "alvin"
+      },
+      "updatedAt": "2026-11-14T10:17:41.856Z"
+    },
+    "usr_525fa17684b47006": {
+      "conversations": [],
+      "whatsappChats": [],
+      "telegramChats": [],
+      "stories": [],
+      "notifications": [],
+      "recommendedFriends": [],
+      "moreUsers": [],
+      "activeState": {
+        "currentApp": "messenger",
+        "currentScreen": "conversation",
+        "selectedChatId": "c1"
+      },
+      "updatedAt": "2026-11-14T10:17:47.334Z"
+    }
+  },
+  "liveStreams": {
+    "W8DGUY": {
+      "inviteCode": "W8DGUY",
+      "hostUid": "admin-warav91money",
+      "appType": "whatsapp",
+      "title": "Trading Live",
+      "topic": "Beginners trading & market basics",
+      "hostName": "Alex",
+      "hostAvatar": "",
+      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+      "viewerCount": 25,
+      "comments": [
+        {
+          "id": "lvc_1794647711639_84a1",
+          "author": "Guest Viewer",
+          "text": "Awesome chart breakdown!",
+          "avatar": "",
+          "isHost": false,
+          "timestamp": 1794647711639
+        },
+        {
+          "id": "lvc_1794647711824_519b",
+          "author": "Viewer",
+          "text": "Risk management reminder hit right on time today 🙌",
+          "avatar": "",
+          "isHost": false,
+          "timestamp": 1794647711824
+        }
+      ],
+      "createdAt": "2026-11-14T09:15:11.566Z",
+      "updatedAt": "2026-11-14T09:15:11.824Z"
+    }
+  },
+  "groups": {},
+  "rememberTokens": {}
+}
