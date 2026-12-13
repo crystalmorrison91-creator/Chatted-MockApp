@@ -1,6 +1,59 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --app-text-scale: 1;
+  --text-xs: calc(0.75rem * var(--app-text-scale));
+  --text-xs--line-height: calc(1rem * var(--app-text-scale));
+  --text-sm: calc(0.875rem * var(--app-text-scale));
+  --text-sm--line-height: calc(1.25rem * var(--app-text-scale));
+  --text-base: calc(1rem * var(--app-text-scale));
+  --text-base--line-height: calc(1.5rem * var(--app-text-scale));
+  --text-lg: calc(1.125rem * var(--app-text-scale));
+  --text-lg--line-height: calc(1.75rem * var(--app-text-scale));
+  --text-xl: calc(1.25rem * var(--app-text-scale));
+  --text-xl--line-height: calc(1.75rem * var(--app-text-scale));
+  --text-2xl: calc(1.5rem * var(--app-text-scale));
+  --text-2xl--line-height: calc(2rem * var(--app-text-scale));
+  --text-3xl: calc(1.875rem * var(--app-text-scale));
+  --text-3xl--line-height: calc(2.25rem * var(--app-text-scale));
+  --text-4xl: calc(2.25rem * var(--app-text-scale));
+  --text-4xl--line-height: calc(2.5rem * var(--app-text-scale));
+  --text-5xl: calc(3rem * var(--app-text-scale));
+  --text-5xl--line-height: 1;
+  --text-6xl: calc(3.75rem * var(--app-text-scale));
+  --text-6xl--line-height: 1;
+  --text-7xl: calc(4.5rem * var(--app-text-scale));
+  --text-7xl--line-height: 1;
+  --text-8xl: calc(6rem * var(--app-text-scale));
+  --text-8xl--line-height: 1;
+}
+
+/* Scale arbitrary pixel text sizes without changing layout spacing. */
+:root [class~="text-[4.5px]"] { font-size: calc(4.5px * var(--app-text-scale)) !important; }
+:root [class~="text-[7px]"] { font-size: calc(7px * var(--app-text-scale)) !important; }
+:root [class~="text-[8px]"] { font-size: calc(8px * var(--app-text-scale)) !important; }
+:root [class~="text-[9px]"] { font-size: calc(9px * var(--app-text-scale)) !important; }
+:root [class~="text-[9.5px]"] { font-size: calc(9.5px * var(--app-text-scale)) !important; }
+:root [class~="text-[10px]"] { font-size: calc(10px * var(--app-text-scale)) !important; }
+:root [class~="text-[10.5px]"] { font-size: calc(10.5px * var(--app-text-scale)) !important; }
+:root [class~="text-[11px]"] { font-size: calc(11px * var(--app-text-scale)) !important; }
+:root [class~="text-[11.5px]"] { font-size: calc(11.5px * var(--app-text-scale)) !important; }
+:root [class~="text-[12px]"] { font-size: calc(12px * var(--app-text-scale)) !important; }
+:root [class~="text-[12.5px]"] { font-size: calc(12.5px * var(--app-text-scale)) !important; }
+:root [class~="text-[13px]"] { font-size: calc(13px * var(--app-text-scale)) !important; }
+:root [class~="text-[13.5px]"] { font-size: calc(13.5px * var(--app-text-scale)) !important; }
+:root [class~="text-[14px]"] { font-size: calc(14px * var(--app-text-scale)) !important; }
+:root [class~="text-[15px]"] { font-size: calc(15px * var(--app-text-scale)) !important; }
+:root [class~="text-[15.5px]"] { font-size: calc(15.5px * var(--app-text-scale)) !important; }
+:root [class~="text-[16px]"] { font-size: calc(16px * var(--app-text-scale)) !important; }
+:root [class~="text-[16.5px]"] { font-size: calc(16.5px * var(--app-text-scale)) !important; }
+:root [class~="text-[17px]"] { font-size: calc(17px * var(--app-text-scale)) !important; }
+:root [class~="text-[19px]"] { font-size: calc(19px * var(--app-text-scale)) !important; }
+:root [class~="text-[22px]"] { font-size: calc(22px * var(--app-text-scale)) !important; }
+:root [class~="text-[23px]"] { font-size: calc(23px * var(--app-text-scale)) !important; }
+:root [class~="text-[52px]"] { font-size: calc(52px * var(--app-text-scale)) !important; }
+
 @layer utilities {
   .no-scrollbar::-webkit-scrollbar {
     display: none;

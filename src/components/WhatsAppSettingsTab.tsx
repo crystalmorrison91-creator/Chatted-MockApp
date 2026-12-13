@@ -40,6 +40,7 @@ import {
   getRandomAvatarUrl
 } from '../utils/randomUsers';
 import { formatAccountContact } from '../utils/savedAccounts';
+import { applyAppTextScale, readAppTextScale } from '../utils/textSize';
 
 interface WhatsAppSettingsTabProps {
   currentUser: User;
@@ -115,6 +116,11 @@ export const WhatsAppSettingsTab: React.FC<WhatsAppSettingsTabProps> = ({
   const [editingIdentity, setEditingIdentity] = React.useState(false);
   const [draftName, setDraftName] = React.useState(currentUser.name || DEFAULT_PROFILE_NAME);
   const [profileScope, setProfileScope] = React.useState<'app' | 'all'>('app');
+  const [textSize, setTextSize] = React.useState<number>(() => readAppTextScale());
+
+  const handleTextSizeChange = (value: number) => {
+    setTextSize(applyAppTextScale(value));
+  };
 
   const handleAvatarFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -601,6 +607,43 @@ export const WhatsAppSettingsTab: React.FC<WhatsAppSettingsTabProps> = ({
             }`}
           >
             <div className="w-5 h-5 rounded-full bg-white shadow-xs" />
+          </div>
+        </div>
+
+        {/* App text size */}
+        <div className="p-3.5">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-7 h-7 rounded-lg bg-[#128c7e] text-white flex items-center justify-center font-bold text-sm">
+                A
+              </div>
+              <div>
+                <span className="text-sm font-medium text-neutral-900 dark:text-white block leading-tight">
+                  Text size
+                </span>
+                <span className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                  Adjust text across the app
+                </span>
+              </div>
+            </div>
+            <span className="text-sm font-semibold tabular-nums text-[#128c7e] dark:text-[#25d366]">
+              {textSize}%
+            </span>
+          </div>
+          <input
+            type="range"
+            min={80}
+            max={140}
+            step={5}
+            value={textSize}
+            onChange={(event) => handleTextSizeChange(Number(event.target.value))}
+            aria-label="App text size"
+            className="mt-3 w-full accent-[#25d366] cursor-pointer"
+          />
+          <div className="flex justify-between text-[10px] text-neutral-500 dark:text-neutral-400">
+            <span>Small</span>
+            <span>Default</span>
+            <span>Large</span>
           </div>
         </div>
 

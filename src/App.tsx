@@ -10146,9 +10146,6 @@ function MainApp() {
     ]
   );
 
-  const lastRootBackAtRef = useRef<number>(0);
-  const allowBrowserExitRef = useRef<boolean>(false);
-
   const isInPhoneConversation =
     !isDesktopView &&
     ((currentApp === 'messenger' && currentScreen === 'conversation') ||
@@ -10226,14 +10223,8 @@ function MainApp() {
       let handlePromise: Promise<{ remove: () => Promise<void> }> | null = null;
       try {
         handlePromise = CapacitorApp.addListener('backButton', () => {
-          if (runTopDeviceBackHandler()) return;
-          const now = Date.now();
-          if (now - lastRootBackAtRef.current < 2000) {
-            CapacitorApp.exitApp().catch(() => {});
-          } else {
-            lastRootBackAtRef.current = now;
-            showToast('Press back again to exit app', '⬅️');
-          }
+          // Let active screens handle Back; keep the app open at its root.
+          runTopDeviceBackHandler();
         });
         handlePromise.catch(() => {});
       } catch {}
@@ -10248,7 +10239,6 @@ function MainApp() {
     if (typeof window === 'undefined') return;
     const GUARD_KEY = '__chattedBackGuard';
     const ensureHistoryGuard = () => {
-      if (allowBrowserExitRef.current) return;
       try {
         const rawState = window.history.state;
         const baseState =
@@ -10264,21 +10254,7 @@ function MainApp() {
     ensureHistoryGuard();
     const onInteract = () => ensureHistoryGuard();
     const onPopState = () => {
-      if (allowBrowserExitRef.current) return;
-      if (runTopDeviceBackHandler()) {
-        ensureHistoryGuard();
-        return;
-      }
-      const now = Date.now();
-      if (now - lastRootBackAtRef.current < 2000) {
-        allowBrowserExitRef.current = true;
-        window.setTimeout(() => {
-          allowBrowserExitRef.current = false;
-        }, 1200);
-        return;
-      }
-      lastRootBackAtRef.current = now;
-      showToast('Press back again to leave app', '⬅️');
+      runTopDeviceBackHandler();
       ensureHistoryGuard();
     };
 
@@ -10922,7 +10898,7 @@ function MainApp() {
             <>
               {/* Left Sidebar: WhatsApp Chats List ("Front Page") */}
               <div className="w-[42%] sm:w-[270px] md:w-[320px] lg:w-[360px] shrink-0 border-r border-neutral-200 dark:border-neutral-800 flex flex-col h-full overflow-hidden">
-                <WhatsAppChatsView
+                <AndroidWhatsAppChatsView
                   chats={whatsappChats}
                   currentUser={getPersonalUserForApp('whatsapp')}
                   hasCustomAppProfile={Boolean(perAppProfiles.whatsapp)}
@@ -10996,6 +10972,7 @@ function MainApp() {
                 {activeWhatsAppChat ? (
                   <WhatsAppConversationView
                     chat={activeWhatsAppChat}
+                    isAndroid
                     onOpenAppSwitcher={() => setShowAppSwitcherModal(true)}
                     onBack={() => {}}
                     onSendMessage={handleSendWhatsAppMessage}

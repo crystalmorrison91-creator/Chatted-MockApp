@@ -36,13 +36,16 @@ jobs:
           packages: platform-tools
 
       - name: Install project dependencies
-        run: npm install --no-audit --no-fund
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Build web assets
         run: npm run build
 
       - name: Generate Android project
         run: npx cap add android
+
+      - name: Set Android version from package version
+        run: npm run android:version
 
       - name: Sync Capacitor Android project
         run: npx cap sync android
